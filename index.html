@@ -6,7 +6,7 @@
   <title>سیستەمی دەرچوون و هاتنەوە - حکوومەت</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Leaflet Map CSS & JS بۆ نەخشەی ڕاستەقینە و خاڵە سوورەکانی ماڵی فەرمانبەر و شوفێران -->
+  <!-- Leaflet Map CSS & JS بۆ نەخشەی خاڵی جێگیری ٢٠٠ مەتری و ماڵەکان -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <!-- فۆنتی کوردی و ئینگلیزی -->
@@ -213,7 +213,7 @@
         بەشداربە لە چاڵاکی هاتوو چۆی دەوام
       </h3>
       <p class="text-xs text-slate-600 leading-relaxed">
-        بۆ بەشداربوون لە چاڵاکی هاتوو چۆی دەوام و تۆمارکردنی دەرچوون و گەڕانەوە لە کاتی دەوامی فەرمیدا (٠٩:٠٠ بۆ ٢:٠٠ی دوای نیوەڕۆ)، ڕێگە بە لۆکەیشن بدە.
+        بۆ بەشداربوون لە چاڵاکی هاتوو چۆی دەوام لە بازنەی ٢٠٠ مەتری ناوەندی هاوبەشی هەماهەنگی قەیرانەکان (JCC) و کاتی دەوام (٠٩:٠٠ بۆ ٢ی دوای نیوەڕۆ)، ڕێگە بە لۆکەیشن بدە.
       </p>
       <div class="bg-blue-50/90 border border-blue-200 rounded-2xl p-3 text-right text-[11px] text-[#0f294a] space-y-1">
         <p class="font-bold text-blue-900">ڕێنمایی دانان لەسەر شاشەی سەرەکی مۆبایل:</p>
@@ -234,7 +234,7 @@
 
   <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
 
-    <!-- شریتی پاک و سادەی بەکارهێنەر (بەبێ تۆماری پەسەندکراو، GPS خۆکار، و تۆمارکردنی کەسێکی تر) -->
+    <!-- شریتی پاک و سادەی بەکارهێنەر -->
     <div id="user-welcome-bar" class="gov-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex flex-wrap items-center gap-2.5">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
@@ -255,10 +255,18 @@
       <!-- کارتی دەرچوون و هاتنەوە -->
       <div class="gov-card p-5 sm:p-7 space-y-6">
 
-        <!-- دوگمەی سەوزی گەورەی «هاتمەوە» کاتێک لە دەرەوەیە -->
+        <!-- پەیامی ڕۆژی نوێ لە کاتژمێر ٩ی بەیانی ئەگەر لە دەرەوە بێت و دواکەوتبێت -->
+        <div id="late-day9-banner" class="hidden rounded-2xl border-2 border-red-300 bg-red-50 px-5 py-4 text-center space-y-1 shadow-xs">
+          <p class="text-sm sm:text-base font-bold text-red-800">
+            دواکەوتی کاتژمێر ٩ دەوامە
+          </p>
+          <p id="late-day9-subtext" class="text-xs text-red-700 font-semibold"></p>
+        </div>
+
+        <!-- دوگمەی سەوزی گەورەی «هاتمەوە» کاتێک لە دەرەوەی بازنەی ٢٠٠ مەترییە و ڕۆژی نوێی کاتژمێر ٩ نەبووە -->
         <div id="active-out-panel" class="hidden bg-gradient-to-br from-emerald-50 to-teal-50/70 border border-emerald-200 rounded-3xl p-6 text-center space-y-3 shadow-sm">
           <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-            ئێستا لە دەرەوەی خاڵی بنەڕەتی فەرمانگەیت
+            ئێستا لە دەرەوەی بازنەی ٢٠٠ مەتری JCC (ناوەندی هاوبەشی هەماهەنگی قەیرانەکان)یت
           </span>
           <p class="text-base font-bold text-emerald-950">
             بۆ: <span id="active-out-dest" class="text-emerald-700"></span>
@@ -273,7 +281,7 @@
         <!-- فۆڕمی دەرچوون -->
         <div id="departure-panel" class="space-y-5">
           <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-bold text-slate-700">کات و بەرواری دەرچوون (دەوامی فەرمی: ٠٩:٠٠ - ١٤:٠٠ / ٢ی دوای نیوەڕۆ):</span>
+            <span class="font-bold text-slate-700">دەوامی فەرمی: ٠٩:٠٠ - ١٤:٠٠ (٢ی دوای نیوەڕۆ) • خاڵی جێگیر: JCC (بازنەی ٢٠٠ مەتر):</span>
             <div class="flex items-center gap-3 font-bold text-[#0f294a]">
               <span id="form-live-date" class="bg-white px-3 py-1 rounded-xl border border-slate-200">----/--/--</span>
               <span id="form-live-time" class="bg-white px-3 py-1 rounded-xl border border-slate-200 text-blue-700" dir="ltr">--:--:--</span>
@@ -298,11 +306,11 @@
         </div>
       </div>
 
-      <!-- لیستی شوفێرە بەردەست و چالاکەکان (کاتژمێری گەڕانەوە بۆ هەمووان دیارە) -->
+      <!-- لیستی شوفێرە بەردەست و چالاکەکان -->
       <div class="gov-card p-5 sm:p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base font-bold text-[#0f294a]">شوفێرە بەردەست و چالاکەکان</h2>
-          <span class="text-xs text-slate-500 font-semibold">کاتژمێری گەڕانەوەی شوفێر بەستراوەتەوە بە خاڵی بنەڕەتی بەرنامە</span>
+          <span class="text-xs text-slate-500 font-semibold">کاتژمێری گەڕانەوەی شوفێر بەستراوەتەوە بە خاڵی جێگیری JCC (٢٠٠ مەتر)</span>
         </div>
         <div id="public-drivers-status" class="divide-y divide-slate-100"></div>
       </div>
@@ -449,19 +457,29 @@
           <div id="evaluations-list" class="divide-y divide-slate-100 text-xs pt-2"></div>
         </div>
 
-        <!-- ٦. بەشی ڕێکخستنەکان: نەخشەی ماڵی فەرمانبەر و شوفێران + خاڵی بنەڕەتی نەگۆڕ -->
+        <!-- ٦. بەشی ڕێکخستنەکان: نەخشەی خاڵی جێگیری ٢٠٠ مەتری JCC (دیاریکردن لەسەر نەخشەی ئێستا) + نەخشەی ماڵەکان بە خاڵی سوور -->
         <div class="gov-card p-5 sm:p-6 space-y-5 border border-slate-300">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <h3 class="text-base font-bold text-[#0f294a]">بەشی ڕێکخستنەکان — نەخشەی ماڵی فەرمانبەر و شوفێران</h3>
-              <p class="text-xs text-slate-500">بینینی ماڵی فەرمانبەر و شوفێران بە خاڵی سوور لەسەر نەخشە و زانینی کام شوفێر لە کام فەرمانبەر نزیکترە</p>
+              <h3 class="text-base font-bold text-[#0f294a]">بەشی ڕێکخستنەکان — خاڵی جێگیری JCC (بازنەی ٢٠٠ مەتر) و نەخشەی ماڵەکان</h3>
+              <p class="text-xs text-slate-500">Kirkuk Road, Erbil, Adala, 44001 — لە بۆکسی نەخشەی ئێستا کلیک بکە بۆ دیاریکردنی شوێنی خاڵی جێگیر و بازنەی ٢٠٠ مەتری</p>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200 flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
-              خاڵی سوور: شوێنی ماڵ
+            <button type="button" onclick="app.resetToOfficialJCC()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-[#0f294a] border border-blue-200 transition">
+              گەڕانەوە بۆ خاڵی جێگیری JCC
+            </button>
+          </div>
+
+          <!-- ڕاگەیاندنی خاڵی جێگیر -->
+          <div class="bg-blue-50/75 border border-blue-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="active-base-label" class="font-bold text-[#0f294a]">
+              خاڵی جێگیر: ناوەندی هاوبەشی هەماهەنگی قەیرانەکان (JCC) — Kirkuk Road, Erbil, Adala, 44001
+            </span>
+            <span id="active-base-coords-badge" class="font-bold text-blue-900 bg-white px-3 py-1 rounded-xl border border-blue-200" dir="ltr">
+              36.178200, 44.001800 (200m)
             </span>
           </div>
 
+          <!-- فۆڕمی زیادکردنی لۆکەیشنی ماڵی فەرمانبەر یان شوفێر -->
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
             <p class="text-xs font-bold text-[#0f294a]">زیادکردنی لۆکەیشنی ماڵی فەرمانبەر یان شوفێر بۆ سەر نەخشە:</p>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
@@ -470,19 +488,19 @@
                 <option value="شوفێر">شوفێر</option>
                 <option value="فەرمانبەر">فەرمانبەر</option>
               </select>
-              <input id="home-coords-inp" type="text" dir="ltr" placeholder="36.1912, 44.0092 یان لینکی ماپ" class="soft-input sm:col-span-2 px-3.5 py-2.5 text-xs text-right" />
+              <input id="home-coords-inp" type="text" dir="ltr" placeholder="36.1790, 44.0025 یان لینکی ماپ" class="soft-input sm:col-span-2 px-3.5 py-2.5 text-xs text-right" />
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="app.addHomeLocation()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition">
                 زیادکردن بۆ سەر نەخشە (خاڵی سوور)
               </button>
-              <span class="text-[11px] text-slate-500">دەتوانیت ڕاستەوخۆ کۆردینەیتی (Lat, Lng) یان لینکی Google Maps دابنێیت</span>
+              <span class="text-[11px] text-slate-500">لەسەر بۆکسی نەخشەی ئێستا کلیک بکە بۆ دیاریکردنی خاڵی جێگیر، یان کۆردینەیتی ماڵ دابنێ بۆ خاڵی سوور</span>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
             <div class="lg:col-span-2 rounded-2xl border border-slate-300 overflow-hidden shadow-inner min-h-[340px] relative">
-              <div id="homes-leaflet-map" class="w-full h-[340px] z-10"></div>
+              <div id="homes-leaflet-map" class="w-full h-[340px] z-10 cursor-crosshair"></div>
             </div>
 
             <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 flex flex-col justify-between space-y-3 max-h-[340px] overflow-y-auto">
@@ -497,16 +515,6 @@
                 <p class="text-[11px] font-bold text-slate-600">لیستی ماڵە تۆمارکراوەکان لەسەر نەخشە:</p>
                 <div id="homes-saved-list" class="space-y-1.5 text-[11px]"></div>
               </div>
-            </div>
-          </div>
-
-          <!-- ڕاگەیاندنی خاڵی بنەڕەتی نەگۆڕی بەرنامە -->
-          <div class="pt-4 border-t border-slate-200">
-            <div class="rounded-2xl bg-blue-50/80 border border-blue-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-bold text-[#0f294a]">خاڵی بنەڕەتی نەگۆڕی بەرنامە (هەموو دەرچوون و گەڕانەوەیەک بەم خاڵەوە بەستراوەتەوە):</span>
-              <span id="fixed-base-point-label" class="font-bold text-blue-900 bg-white px-3 py-1 rounded-xl border border-blue-200" dir="ltr">
-                36.190100, 44.009100 • Radius: 150m • Shift: 09:00 - 14:00
-              </span>
             </div>
           </div>
         </div>
@@ -548,20 +556,23 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "gov_crisis_center_trips_v6";
+      const STORAGE_KEY = "gov_crisis_center_trips_v8";
       const ADMIN_PASS = "202415";
       const SELF_DRIVE_ID = "self_drive";
 
-      // خاڵی بنەڕەتی نەگۆڕی بەرنامە کە هەموو دەرچوونەکان پێوەی دەبەسترێنەوە
-      const FIXED_BASE_POINT = Object.freeze({
-        lat: 36.1901,
-        lng: 44.0091,
-        radius: 150
+      // خاڵی جێگیر: ناوەندی هاوبەشی هەماهەنگی قەیرانەکان (JCC) - Kirkuk Road, Erbil, Adala, 44001 — بازنەی ٢٠٠ مەتر
+      const BASE_RADIUS_METERS = 200;
+      const OFFICIAL_JCC_BASE_POINT = Object.freeze({
+        name: "Joint Crisis Coordination Center (JCC) - Kirkuk Road, Erbil, Adala, 44001",
+        lat: 36.1782,
+        lng: 44.0018,
+        radius: BASE_RADIUS_METERS,
+        isCustom: false
       });
 
-      // کاتی دەوامی فەرمی: 09:00 تا 14:00 (2ی دوای نیوەڕۆ)
-      const WORK_START_MINUTES = 9 * 60;      // 540 (09:00)
-      const WORK_END_MINUTES = 14 * 60;      // 840 (14:00 / 2ی دوای نیوەڕۆ)
+      // کاتی دەستپێکردنی ڕۆژی نوێ و دەوامی فەرمی: ٠٩:٠٠ تا ١٤:٠٠ (٢ی دوای نیوەڕۆ)
+      const DAY_START_MINUTES = 9 * 60;      // 540 (09:00)
+      const WORK_END_MINUTES = 14 * 60;      // 840 (14:00 / ٢ی دوای نیوەڕۆ)
 
       const BASE_DRIVER_SLOTS = [
         { id: "drv_1", placeholder: "شوفێر ١" },
@@ -599,13 +610,13 @@
       function isWithinOfficialWorkHours(dateObj) {
         const d = dateObj || new Date();
         const totalMins = d.getHours() * 60 + d.getMinutes();
-        return totalMins >= WORK_START_MINUTES && totalMins <= WORK_END_MINUTES;
+        return totalMins >= DAY_START_MINUTES && totalMins <= WORK_END_MINUTES;
       }
 
       function isAfterHoursTime(timeStr) {
         const mins = parseMinutesFromTimeStr(timeStr);
         if (mins === null) return false;
-        return mins > WORK_END_MINUTES || mins < WORK_START_MINUTES;
+        return mins > WORK_END_MINUTES || mins < DAY_START_MINUTES;
       }
 
       function getDeviceClock() {
@@ -616,11 +627,14 @@
         const hours = String(d.getHours()).padStart(2, "0");
         const minutes = String(d.getMinutes()).padStart(2, "0");
         const seconds = String(d.getSeconds()).padStart(2, "0");
+        const totalMins = d.getHours() * 60 + d.getMinutes();
         return {
           dateStr: `${year}-${month}-${day}`,
           hmStr: `${hours}:${minutes}`,
           hmsStr: `${hours}:${minutes}:${seconds}`,
           ts: d.getTime(),
+          totalMins,
+          isAfter9AM: totalMins >= DAY_START_MINUTES,
           withinWorkHours: isWithinOfficialWorkHours(d)
         };
       }
@@ -647,7 +661,7 @@
 
         return {
           locationGranted: false,
-          userCoords: { lat: FIXED_BASE_POINT.lat, lng: FIXED_BASE_POINT.lng },
+          userCoords: { lat: OFFICIAL_JCC_BASE_POINT.lat, lng: OFFICIAL_JCC_BASE_POINT.lng },
           profile: null,
           registrations: [],
           siteVisitors: [],
@@ -655,9 +669,10 @@
           selectedDriverId: "",
           afterHoursQueue: ["drv_1", "drv_2", "drv_4", "drv_5", "drv_6", "drv_3"],
           trips: [],
+          lateArrivals: [],
           evaluations: [],
           homeLocations: [],
-          office: { ...FIXED_BASE_POINT },
+          office: { ...OFFICIAL_JCC_BASE_POINT },
           period: "day",
           unlocked: false,
           selectedViewDriver: ""
@@ -665,6 +680,24 @@
       }
 
       let state = loadState();
+
+      function normalizeOfficePoint(rawOffice) {
+        if (!rawOffice || typeof rawOffice.lat !== "number" || typeof rawOffice.lng !== "number" || Number.isNaN(rawOffice.lat) || Number.isNaN(rawOffice.lng)) {
+          return { ...OFFICIAL_JCC_BASE_POINT };
+        }
+        return {
+          name: rawOffice.name || OFFICIAL_JCC_BASE_POINT.name,
+          lat: rawOffice.lat,
+          lng: rawOffice.lng,
+          radius: BASE_RADIUS_METERS,
+          isCustom: Boolean(rawOffice.isCustom)
+        };
+      }
+
+      function getActiveBasePoint() {
+        state.office = normalizeOfficePoint(state.office);
+        return { ...state.office, radius: BASE_RADIUS_METERS };
+      }
 
       function getAllDrivers() {
         const approvedDrivers = state.registrations.filter(
@@ -718,14 +751,14 @@
             registrations: Array.isArray(parsed.registrations) ? parsed.registrations : [],
             siteVisitors: Array.isArray(parsed.siteVisitors) ? parsed.siteVisitors : [],
             trips: Array.isArray(parsed.trips) ? parsed.trips : [],
+            lateArrivals: Array.isArray(parsed.lateArrivals) ? parsed.lateArrivals : [],
             evaluations: Array.isArray(parsed.evaluations) ? parsed.evaluations : [],
             homeLocations: Array.isArray(parsed.homeLocations) ? parsed.homeLocations : [],
             driverStatus: { ...base.driverStatus, ...(parsed.driverStatus || {}) },
             afterHoursQueue: Array.isArray(parsed.afterHoursQueue) && parsed.afterHoursQueue.length
               ? parsed.afterHoursQueue
               : base.afterHoursQueue,
-            // خاڵی بنەڕەتی نەگۆڕ هەمیشە پارێزراو دەمێنێتەوە
-            office: { ...FIXED_BASE_POINT }
+            office: normalizeOfficePoint(parsed.office)
           };
         } catch (err) {
           console.error("Error loading state:", err);
@@ -738,7 +771,7 @@
           const toPersist = {
             ...state,
             unlocked: false,
-            office: { ...FIXED_BASE_POINT }
+            office: normalizeOfficePoint(state.office)
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(toPersist));
         } catch (err) {
@@ -813,8 +846,8 @@
         return { lat, lng };
       }
 
-      // خەمڵاندن و کاتژمێری گەڕانەوەی شوفێر بەستراوەتەوە بە خاڵی بنەڕەتی نەگۆڕی بەرنامە (FIXED_BASE_POINT)
       function estimateDestination(destText, targetCoords) {
+        const basePt = getActiveBasePoint();
         const clean = (destText || "").trim();
         const pastMatches = state.trips.filter(
           (t) => t.dest && t.dest.trim().toLowerCase() === clean.toLowerCase()
@@ -829,8 +862,8 @@
           learnedKm = +(sumKm / pastMatches.length).toFixed(1);
         } else if (targetCoords && typeof targetCoords.lat === "number" && typeof targetCoords.lng === "number") {
           const oneWayKm = distanceKm(
-            FIXED_BASE_POINT.lat,
-            FIXED_BASE_POINT.lng,
+            basePt.lat,
+            basePt.lng,
             targetCoords.lat,
             targetCoords.lng
           );
@@ -861,6 +894,49 @@
         return state.trips.find(
           (t) => t.status === "out" && t.person === state.profile.name.trim()
         ) || null;
+      }
+
+      function syncNewDayAt9AM() {
+        const clk = getDeviceClock();
+        if (!state.profile || !state.profile.name) return null;
+        if (!clk.isAfter9AM) return null;
+
+        const outTrip = getCurrentOutTrip();
+        if (outTrip && outTrip.date && outTrip.date !== clk.dateStr) {
+          outTrip.status = "rolled_over";
+          outTrip.returnTime = outTrip.returnTime || "09:00";
+
+          const existingLate = state.lateArrivals.find(
+            (l) => l.person === state.profile.name.trim() && l.date === clk.dateStr
+          );
+          if (!existingLate) {
+            state.lateArrivals.push({
+              id: "late_" + clk.ts,
+              person: state.profile.name.trim(),
+              dept: state.profile.dept,
+              date: clk.dateStr,
+              time: clk.hmStr,
+              statusLabel: "دواکەوتی کاتژمێر ٩ دەوامە"
+            });
+          }
+          saveState();
+        }
+
+        return state.lateArrivals.find(
+          (l) => l.person === state.profile.name.trim() && l.date === clk.dateStr
+        ) || null;
+      }
+
+      function isUserOutsideBaseCircle() {
+        const basePt = getActiveBasePoint();
+        if (!state.userCoords || typeof state.userCoords.lat !== "number") return false;
+        const distMeters = distanceKm(
+          basePt.lat,
+          basePt.lng,
+          state.userCoords.lat,
+          state.userCoords.lng
+        ) * 1000;
+        return distMeters > BASE_RADIUS_METERS;
       }
 
       function filteredTrips() {
@@ -914,10 +990,11 @@
       }
 
       function requestLocation(showFeedback) {
+        const basePt = getActiveBasePoint();
         const gateMsg = document.getElementById("service-gate-msg");
         if (!navigator.geolocation) {
           state.locationGranted = true;
-          state.userCoords = { lat: FIXED_BASE_POINT.lat, lng: FIXED_BASE_POINT.lng };
+          state.userCoords = { lat: basePt.lat, lng: basePt.lng };
           saveState();
           checkFirstOpenAndLocationModals();
           if (showFeedback) {
@@ -953,25 +1030,26 @@
         );
       }
 
-      // بەستنەوەی خۆکاری هاتن و چوون بە خاڵی بنەڕەتی نەگۆڕ لە کاتی دەوامی فەرمیدا (09:00 تا 14:00)
       function checkBoundaryAutoEvents() {
+        syncNewDayAt9AM();
         const clk = getDeviceClock();
         if (!clk.withinWorkHours) {
           return;
         }
         if (!state.locationGranted || !state.userCoords) return;
 
+        const basePt = getActiveBasePoint();
         const distMeters = distanceKm(
-          FIXED_BASE_POINT.lat,
-          FIXED_BASE_POINT.lng,
+          basePt.lat,
+          basePt.lng,
           state.userCoords.lat,
           state.userCoords.lng
         ) * 1000;
-        const isInside = distMeters <= FIXED_BASE_POINT.radius;
+        const isInside = distMeters <= BASE_RADIUS_METERS;
         const outTrip = getCurrentOutTrip();
 
         if (!isInside && !outTrip && state.profile && state.profile.name && isCurrentUserApproved()) {
-          const est = estimateDestination("دەرەوەی خاڵی بنەڕەتی فەرمانگە", state.userCoords);
+          const est = estimateDestination("دەرەوەی بازنەی ٢٠٠ مەتری JCC", state.userCoords);
           const afterHoursFlag = isAfterHoursTime(clk.hmsStr);
           state.trips.push({
             id: "trip_auto_" + clk.ts,
@@ -984,26 +1062,26 @@
             isSelfDrive: state.profile.dept !== "شوفێر",
             hasCompanionEmployee: state.profile.dept !== "شوفێر",
             isAfterHours: afterHoursFlag,
-            basePoint: { ...FIXED_BASE_POINT },
-            dest: "دەرەوەی خاڵی بنەڕەتی فەرمانگە",
+            basePoint: basePt,
+            dest: "دەرەوەی بازنەی ٢٠٠ مەتری JCC",
             departTime: clk.hmsStr,
             returnTime: est.etaTime,
             etaMins: est.avgMins,
             km: +(distMeters / 1000).toFixed(2),
             status: "out",
-            startCoords: { ...FIXED_BASE_POINT },
+            startCoords: { lat: basePt.lat, lng: basePt.lng },
             currentCoords: { ...state.userCoords }
           });
           saveState();
-          toast("بە دەرچوون لە خاڵی بنەڕەتی فەرمانگە، بە شێوەی خۆکار بە دەرچوو تۆمار کرایت.", "ok");
-        } else if (isInside && outTrip) {
+          toast("بە دەرچوون لە بازنەی ٢٠٠ مەتری JCC، بە دەرچوو تۆمار کرایت.", "ok");
+        } else if (isInside && outTrip && outTrip.date === clk.dateStr) {
           outTrip.status = "returned";
           outTrip.returnTime = clk.hmsStr;
-          outTrip.currentCoords = { lat: FIXED_BASE_POINT.lat, lng: FIXED_BASE_POINT.lng };
+          outTrip.currentCoords = { lat: basePt.lat, lng: basePt.lng };
           if (state.userCoords && typeof state.userCoords.lat === "number") {
             const oneWay = distanceKm(
-              FIXED_BASE_POINT.lat,
-              FIXED_BASE_POINT.lng,
+              basePt.lat,
+              basePt.lng,
               state.userCoords.lat,
               state.userCoords.lng
             );
@@ -1012,7 +1090,7 @@
             }
           }
           saveState();
-          toast("بە گەڕانەوە بۆ خاڵی بنەڕەتی فەرمانگە، بە شێوەی خۆکار بە هاتنەوە هەژمار کرا.", "ok");
+          toast("بە گەڕانەوە بۆ ناو بازنەی ٢٠٠ مەتری JCC، هاتنەوە تۆمار کرا.", "ok");
         }
       }
 
@@ -1131,11 +1209,29 @@
       }
 
       function renderTripPanel() {
+        const lateBanner = document.getElementById("late-day9-banner");
+        const lateSub = document.getElementById("late-day9-subtext");
         const outPanel = document.getElementById("active-out-panel");
         const depPanel = document.getElementById("departure-panel");
-        const outTrip = getCurrentOutTrip();
 
-        if (outTrip) {
+        const lateRecord = syncNewDayAt9AM();
+        const clk = getDeviceClock();
+        const outTrip = getCurrentOutTrip();
+        const isSameDayOut = outTrip && outTrip.date === clk.dateStr;
+
+        const showLateDay9 = Boolean(lateRecord) && (!isSameDayOut || isUserOutsideBaseCircle());
+
+        if (showLateDay9) {
+          lateBanner.classList.remove("hidden");
+          lateSub.textContent = `ڕۆژێکی نوێ (${clk.dateStr}) دەستی پێ کرد لە کاتژمێر ٠٩:٠٠ — دۆخ: دواکەوتی کاتژمێر ٩ دەوامە`;
+          outPanel.classList.add("hidden");
+          depPanel.classList.remove("hidden");
+          return;
+        }
+
+        lateBanner.classList.add("hidden");
+
+        if (isSameDayOut) {
           outPanel.classList.remove("hidden");
           depPanel.classList.add("hidden");
           document.getElementById("active-out-dest").textContent = outTrip.dest;
@@ -1149,7 +1245,6 @@
         }
       }
 
-      // کاتژمێری گەڕانەوە بۆ شوفێر لای هەموان بە ڕوونی نیشان دەدرێت
       function renderPublicDriversStatus() {
         const allDrivers = syncDriverCollections();
         const container = document.getElementById("public-drivers-status");
@@ -1182,12 +1277,26 @@
         });
       }
 
+      function renderBasePointBadge() {
+        const basePt = getActiveBasePoint();
+        const badge = document.getElementById("active-base-coords-badge");
+        const label = document.getElementById("active-base-label");
+        if (badge) badge.textContent = `${basePt.lat.toFixed(6)}, ${basePt.lng.toFixed(6)} (${BASE_RADIUS_METERS}m)`;
+        if (label) {
+          label.textContent = basePt.isCustom
+            ? `خاڵی جێگیر (دیاریکراو لەسەر نەخشە): ${basePt.lat.toFixed(5)}, ${basePt.lng.toFixed(5)} — بازنەی ٢٠٠ مەتر`
+            : "خاڵی جێگیر: ناوەندی هاوبەشی هەماهەنگی قەیرانەکان (JCC) — Kirkuk Road, Erbil, Adala, 44001";
+        }
+      }
+
       function renderHomesMapAndProximity() {
+        renderBasePointBadge();
         const mapEl = document.getElementById("homes-leaflet-map");
         const matchesEl = document.getElementById("nearest-driver-matches");
         const savedListEl = document.getElementById("homes-saved-list");
         if (!mapEl || !matchesEl || !savedListEl) return;
 
+        const basePt = getActiveBasePoint();
         const homes = state.homeLocations || [];
         const driverHomes = homes.filter((h) => h.role === "شوفێر");
         const employeeHomes = homes.filter((h) => h.role === "فەرمانبەر");
@@ -1252,16 +1361,32 @@
           return;
         }
 
-        const centerLat = homes.length ? homes[0].lat : FIXED_BASE_POINT.lat;
-        const centerLng = homes.length ? homes[0].lng : FIXED_BASE_POINT.lng;
+        const centerLat = basePt.lat;
+        const centerLng = basePt.lng;
 
         if (!leafletMap) {
-          leafletMap = L.map("homes-leaflet-map").setView([centerLat, centerLng], 12);
+          leafletMap = L.map("homes-leaflet-map").setView([centerLat, centerLng], 15);
           L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 19,
             attribution: "&copy; OpenStreetMap"
           }).addTo(leafletMap);
           leafletLayerGroup = L.layerGroup().addTo(leafletMap);
+
+          leafletMap.on("click", (e) => {
+            if (!e || !e.latlng) return;
+            const clickedLat = +e.latlng.lat.toFixed(6);
+            const clickedLng = +e.latlng.lng.toFixed(6);
+            state.office = {
+              name: `خاڵی جێگیر (${clickedLat}, ${clickedLng})`,
+              lat: clickedLat,
+              lng: clickedLng,
+              radius: BASE_RADIUS_METERS,
+              isCustom: true
+            };
+            saveState();
+            renderHomesMapAndProximity();
+            toast(`خاڵی جێگیر (بازنەی ٢٠٠ مەتر) بۆ ${clickedLat}, ${clickedLng} گۆڕدرا.`, "ok");
+          });
         }
 
         setTimeout(() => {
@@ -1271,16 +1396,27 @@
         leafletLayerGroup.clearLayers();
         const bounds = [];
 
-        // خاڵی بنەڕەتی نەگۆڕی بەرنامە
-        L.circleMarker([FIXED_BASE_POINT.lat, FIXED_BASE_POINT.lng], {
-          radius: 8,
+        // بازنەی ٢٠٠ مەتری و خاڵی جێگیر
+        L.circle([basePt.lat, basePt.lng], {
+          radius: BASE_RADIUS_METERS,
+          color: "#1d4ed8",
+          weight: 2.5,
+          fillColor: "#3b82f6",
+          fillOpacity: 0.16
+        })
+          .bindPopup(`<strong>خاڵی جێگیر (بازنەی ٢٠٠ مەتر)</strong><br/>${escapeHtml(basePt.name)}`)
+          .addTo(leafletLayerGroup);
+
+        L.circleMarker([basePt.lat, basePt.lng], {
+          radius: 7,
           color: "#0f294a",
           fillColor: "#1d4ed8",
-          fillOpacity: 0.9
+          fillOpacity: 1
         })
-          .bindPopup("<strong>خاڵی بنەڕەتی نەگۆڕی بەرنامە (JCC)</strong>")
+          .bindPopup("<strong>خاڵی جێگیر (٢٠٠ مەتر)</strong>")
           .addTo(leafletLayerGroup);
-        bounds.push([FIXED_BASE_POINT.lat, FIXED_BASE_POINT.lng]);
+
+        bounds.push([basePt.lat, basePt.lng]);
 
         homes.forEach((h) => {
           const redPinIcon = L.divIcon({
@@ -1326,9 +1462,9 @@
         });
 
         if (bounds.length > 1) {
-          leafletMap.fitBounds(bounds, { padding: [45, 45], maxZoom: 14 });
-        } else if (bounds.length === 1) {
-          leafletMap.setView(bounds[0], 13);
+          leafletMap.fitBounds(bounds, { padding: [45, 45], maxZoom: 15 });
+        } else {
+          leafletMap.setView([basePt.lat, basePt.lng], 15);
         }
       }
 
@@ -1852,6 +1988,13 @@
           requestLocation(Boolean(showFeedback));
         },
 
+        resetToOfficialJCC() {
+          state.office = { ...OFFICIAL_JCC_BASE_POINT };
+          saveState();
+          renderHomesMapAndProximity();
+          toast("گەڕایەوە بۆ خاڵی جێگیری ناوەندی هاوبەشی هەماهەنگی قەیرانەکان (JCC) — بازنەی ٢٠٠ مەتر.", "ok");
+        },
+
         onDestInput() {
           const destVal = document.getElementById("inp-dest").value.trim();
           const hint = document.getElementById("eta-hint");
@@ -1863,9 +2006,9 @@
 
           const est = estimateDestination(destVal, state.userCoords);
           if (est.visitsCount > 0) {
-            hint.textContent = `بەپێی خاڵی بنەڕەتی و ${est.visitsCount} جار چوون بۆ ئەم شوێنە (~${est.learnedKm} کم)، کاتژمێری گەڕانەوە: ${est.etaTime}`;
+            hint.textContent = `بەپێی خاڵی جێگیری JCC (٢٠٠ مەتر) و ${est.visitsCount} جار چوون بۆ ئەم شوێنە (~${est.learnedKm} کم)، کاتژمێری گەڕانەوە: ${est.etaTime}`;
           } else {
-            hint.textContent = `بەستراوە بە خاڵی بنەڕەتی (~${est.learnedKm} کم): کاتژمێری گەڕانەوە ~${est.etaTime}`;
+            hint.textContent = `بەستراوە بە خاڵی جێگیری JCC (~${est.learnedKm} کم): کاتژمێری گەڕانەوە ~${est.etaTime}`;
           }
         },
 
@@ -1908,6 +2051,7 @@
             }
           }
 
+          const basePt = getActiveBasePoint();
           const deviceClock = getDeviceClock();
           const est = estimateDestination(dest, state.userCoords);
           const hasCompanionEmployee = !isSelfDrive && state.profile.dept !== "شوفێر";
@@ -1924,15 +2068,15 @@
             isSelfDrive,
             hasCompanionEmployee,
             isAfterHours: afterHoursFlag,
-            basePoint: { ...FIXED_BASE_POINT },
+            basePoint: basePt,
             dest,
             departTime: deviceClock.hmsStr,
             returnTime: est.etaTime,
             etaMins: est.avgMins,
             km: est.learnedKm,
             status: "out",
-            startCoords: { ...FIXED_BASE_POINT },
-            currentCoords: state.userCoords ? { ...state.userCoords } : { ...FIXED_BASE_POINT }
+            startCoords: { lat: basePt.lat, lng: basePt.lng },
+            currentCoords: state.userCoords ? { ...state.userCoords } : { lat: basePt.lat, lng: basePt.lng }
           };
 
           state.trips.push(trip);
@@ -1946,13 +2090,21 @@
         },
 
         returnNow() {
+          const lateRecord = syncNewDayAt9AM();
+          if (lateRecord && isUserOutsideBaseCircle()) {
+            toast("دواکەوتی کاتژمێر ٩ دەوامە", "err");
+            renderAll();
+            return;
+          }
+
           const outTrip = getCurrentOutTrip();
           if (!outTrip) return;
 
+          const basePt = getActiveBasePoint();
           const deviceClock = getDeviceClock();
           outTrip.status = "returned";
           outTrip.returnTime = deviceClock.hmsStr;
-          outTrip.currentCoords = { lat: FIXED_BASE_POINT.lat, lng: FIXED_BASE_POINT.lng };
+          outTrip.currentCoords = { lat: basePt.lat, lng: basePt.lng };
 
           if (
             state.userCoords &&
@@ -1960,8 +2112,8 @@
             typeof state.userCoords.lng === "number"
           ) {
             const oneWay = distanceKm(
-              FIXED_BASE_POINT.lat,
-              FIXED_BASE_POINT.lng,
+              basePt.lat,
+              basePt.lng,
               state.userCoords.lat,
               state.userCoords.lng
             );
@@ -2010,7 +2162,7 @@
           }
           const parsed = parseCoordsFromInput(rawCoords);
           if (!parsed) {
-            toast("تکایە لۆکەیشن بە دروستی بنووسە (نموونە: 36.1912, 44.0092 یان لینکی Google Maps).", "err");
+            toast("تکایە لۆکەیشن بە دروستی بنووسە (نموونە: 36.1790, 44.0025 یان لینکی Google Maps).", "err");
             return;
           }
 
@@ -2101,6 +2253,7 @@
       setInterval(() => {
         updateLiveClockUI();
         checkBoundaryAutoEvents();
+        renderTripPanel();
         renderUserWelcomeBar();
       }, 1000);
 
@@ -2114,5 +2267,3 @@
   </script>
 </body>
 </html>
-
-```
