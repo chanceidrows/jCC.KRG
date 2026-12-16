@@ -90,6 +90,20 @@
       border: 2.5px solid #ffffff;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35), 0 3px 8px rgba(0, 0, 0, 0.35);
     }
+    .live-driver-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #059669;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.35), 0 4px 10px rgba(0, 0, 0, 0.4);
+      animation: livePulse 1.8s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35); }
+      70% { box-shadow: 0 0 0 11px rgba(5, 150, 105, 0), 0 4px 10px rgba(0, 0, 0, 0.35); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0), 0 4px 10px rgba(0, 0, 0, 0.35); }
+    }
     .home-pin-badge-red {
       margin-top: 3px;
       background: rgba(255, 255, 255, 0.96);
@@ -115,6 +129,20 @@
       font-weight: 700;
       white-space: nowrap;
       box-shadow: 0 2px 6px rgba(15, 41, 74, 0.18);
+      text-align: center;
+      line-height: 1.25;
+    }
+    .live-driver-badge {
+      margin-top: 3px;
+      background: #064e3b;
+      border: 1.5px solid #34d399;
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(6, 78, 59, 0.35);
       text-align: center;
       line-height: 1.25;
     }
@@ -440,6 +468,18 @@
           <div id="registrations-list" class="divide-y divide-slate-100 text-sm"></div>
         </div>
 
+        <!-- ڕیزبەندی نۆرەی دەرچوونی ئاسایی فەرمانبەران -->
+        <div class="gov-card p-5 sm:p-6 space-y-4 border border-blue-200">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#0f294a]">ڕیزبەندی نۆرەی دەرچوونی ئاسایی فەرمانبەران</h3>
+              <p class="text-xs text-slate-500">ئەو فەرمانبەرانەی ئەمڕۆ دەرچوونی ئاساییان هەبووە دەچنە خوارتر، و ئەوانەی دەرنەچوون بۆ ئەمڕۆ و سبەی دێنە سەرەوەی لیستەکە</p>
+            </div>
+            <span id="employees-regular-next-label" class="text-xs font-bold text-blue-800 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full"></span>
+          </div>
+          <div id="employees-regular-queue-list" class="space-y-2"></div>
+        </div>
+
         <!-- کارتە ئامارییەکانی داشبۆرد -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
           <div class="gov-card p-4 border-r-4 border-r-[#0f294a]">
@@ -517,12 +557,12 @@
           <div id="evaluations-list" class="divide-y divide-slate-100 text-xs pt-2"></div>
         </div>
 
-        <!-- ٦. بەشی ڕێکخستنەکان: نەخشەی خاڵی جێگیری ٢٠٠ مەتری JCC + نەخشەی ماڵەکان (شوفێر بە سوور و فەرمانبەر بە شین) -->
+        <!-- ٦. بەشی ڕێکخستنەکان: نەخشەی زیندووی شوفێران + خاڵی جێگیری ٢٠٠ مەتری JCC + نەخشەی ماڵەکان -->
         <div class="gov-card p-5 sm:p-6 space-y-5 border border-slate-300">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <h3 class="text-base font-bold text-[#0f294a]">بەشی ڕێکخستنەکان — خاڵی جێگیری JCC (بازنەی ٢٠٠ مەتر) و نەخشەی ماڵەکان</h3>
-              <p class="text-xs text-slate-500">ماڵی شوفێر بە نیشانەی <strong class="text-red-600">سوور</strong> و ماڵی فەرمانبەر بە نیشانەی <strong class="text-blue-600">شین</strong> لەسەر نەخشە دیاری دەکرێت</p>
+              <h3 class="text-base font-bold text-[#0f294a]">بەشی ڕێکخستنەکان — نەخشەی زیندووی شوفێران، بازنەی ٢٠٠ مەتر و ماڵەکان</h3>
+              <p class="text-xs text-slate-500">جووڵەی زیندووی شوفێر بە <strong class="text-emerald-700">سەوز</strong>، ماڵی شوفێر بە <strong class="text-red-600">سوور</strong> و ماڵی فەرمانبەر بە <strong class="text-blue-600">شین</strong></p>
             </div>
             <button type="button" onclick="app.resetToOfficialJCC()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-[#0f294a] border border-blue-200 transition">
               گەڕانەوە بۆ خاڵی جێگیری JCC
@@ -536,6 +576,18 @@
             <span id="active-base-coords-badge" class="font-bold text-blue-900 bg-white px-3 py-1 rounded-xl border border-blue-200" dir="ltr">
               36.178200, 44.001800 (200m)
             </span>
+          </div>
+
+          <!-- شریتی شوێنی زیندووی شوفێرانی ئێستا لەسەر هێڵ -->
+          <div class="bg-emerald-50/75 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-ping"></span>
+                جووڵە و شوێنی زیندووی شوفێران لەسەر نەخشە (Live GPS):
+              </span>
+              <span id="live-drivers-on-map-count" class="text-[11px] font-bold text-emerald-800">0 شوفێر لەسەر هێڵ</span>
+            </div>
+            <div id="live-drivers-on-map-list" class="flex flex-wrap gap-2 text-xs"></div>
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
@@ -560,11 +612,11 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
-            <div class="lg:col-span-2 rounded-2xl border border-slate-300 overflow-hidden shadow-inner min-h-[340px] relative">
-              <div id="homes-leaflet-map" class="w-full h-[340px] z-10 cursor-crosshair"></div>
+            <div class="lg:col-span-2 rounded-2xl border border-slate-300 overflow-hidden shadow-inner min-h-[360px] relative">
+              <div id="homes-leaflet-map" class="w-full h-[360px] z-10 cursor-crosshair"></div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 flex flex-col justify-between space-y-3 max-h-[340px] overflow-y-auto">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 flex flex-col justify-between space-y-3 max-h-[360px] overflow-y-auto">
               <div class="space-y-2">
                 <p class="text-xs font-bold text-[#0f294a] border-b border-slate-200 pb-1.5">
                   کام فەرمانبەر (شین) نزیکترە لە کام شوفێر (سوور)؟
@@ -657,6 +709,8 @@
       let isCloudReady = false;
       let lastAlertedTaskId = "";
       let geoWatchId = null;
+      let manualReturnCooldownUntil = 0;
+      let lastLiveSyncTs = 0;
 
       function normalizePhone(raw) {
         const persian = "۰۱۲۳۴۵۶۷۸۹";
@@ -779,10 +833,11 @@
             }
           ],
           siteVisitors: [],
+          livePositions: {},
           driverStatus: initStatus,
+          driverRotationOrder: ["drv_1", "drv_2", "drv_3", "drv_4", "drv_5", "drv_6"],
           selectedDriverId: "",
           afterHoursQueue: ["drv_1", "drv_2", "drv_4", "drv_5", "drv_6", "drv_3"],
-          afterHoursTempSkip: null,
           driverAlerts: [],
           trips: [],
           lateArrivals: [],
@@ -815,6 +870,24 @@
         return { ...state.office, radius: BASE_RADIUS_METERS };
       }
 
+      function ensureSuperAdminInRegistrations() {
+        const idx = state.registrations.findIndex((r) => isSuperAdminUser(r.name, r.phone));
+        if (idx === -1) {
+          state.registrations.unshift({
+            id: "reg_super_admin",
+            name: SUPER_ADMIN_NAME,
+            phone: SUPER_ADMIN_PHONE,
+            dept: "کارگێڕی",
+            approved: true,
+            isSuperAdmin: true,
+            date: getDeviceClock().dateStr
+          });
+        } else {
+          state.registrations[idx].approved = true;
+          state.registrations[idx].isSuperAdmin = true;
+        }
+      }
+
       function getAllDrivers() {
         const approvedDrivers = state.registrations.filter(
           (r) => r && r.approved && r.dept === "شوفێر" && r.name && r.name.trim()
@@ -839,11 +912,21 @@
       }
 
       function syncDriverCollections() {
+        ensureSuperAdminInRegistrations();
         const allDrivers = getAllDrivers();
         const validIds = new Set(allDrivers.map((d) => d.id));
         allDrivers.forEach((d) => {
           if (!state.driverStatus[d.id]) {
             state.driverStatus[d.id] = "available";
+          }
+        });
+        if (!Array.isArray(state.driverRotationOrder)) {
+          state.driverRotationOrder = [];
+        }
+        state.driverRotationOrder = state.driverRotationOrder.filter((id) => validIds.has(id));
+        allDrivers.forEach((d) => {
+          if (!state.driverRotationOrder.includes(d.id)) {
+            state.driverRotationOrder.push(d.id);
           }
         });
         state.afterHoursQueue = state.afterHoursQueue.filter((id) => validIds.has(id));
@@ -852,24 +935,19 @@
             state.afterHoursQueue.push(d.id);
           }
         });
-        return allDrivers;
+        const byId = new Map(allDrivers.map((d) => [d.id, d]));
+        return state.driverRotationOrder.map((id) => byId.get(id)).filter(Boolean);
       }
 
-      function getEffectiveAfterHoursQueue() {
-        const queue = state.afterHoursQueue.slice();
-        const today = getDeviceClock().dateStr;
-        if (
-          state.afterHoursTempSkip &&
-          state.afterHoursTempSkip.date === today &&
-          queue.includes(state.afterHoursTempSkip.driverId)
-        ) {
-          const idx = queue.indexOf(state.afterHoursTempSkip.driverId);
-          if (idx !== -1 && idx < queue.length - 1) {
-            const [skipped] = queue.splice(idx, 1);
-            queue.splice(idx + 1, 0, skipped);
-          }
+      function moveDriverToEndOfRotation(driverId) {
+        if (!driverId || driverId === SELF_DRIVE_ID) return;
+        syncDriverCollections();
+        if (state.driverRotationOrder.includes(driverId)) {
+          state.driverRotationOrder = [
+            ...state.driverRotationOrder.filter((id) => id !== driverId),
+            driverId
+          ];
         }
-        return queue;
       }
 
       function loadState() {
@@ -878,27 +956,25 @@
           if (!raw) return buildInitialState();
           const parsed = JSON.parse(raw);
           const base = buildInitialState();
-          const regs = Array.isArray(parsed.registrations) && parsed.registrations.length
-            ? parsed.registrations
-            : base.registrations;
-          if (!regs.some((r) => isSuperAdminUser(r.name, r.phone))) {
-            regs.unshift(base.registrations[0]);
-          }
           return {
             ...base,
             ...parsed,
             unlocked: false,
-            registrations: regs,
             savedProfiles: Array.isArray(parsed.savedProfiles) ? parsed.savedProfiles : [],
             savedDestinations: Array.isArray(parsed.savedDestinations) ? parsed.savedDestinations : [],
             dismissedDriverAlertIds: Array.isArray(parsed.dismissedDriverAlertIds) ? parsed.dismissedDriverAlertIds : [],
+            registrations: Array.isArray(parsed.registrations) ? parsed.registrations : base.registrations,
             siteVisitors: Array.isArray(parsed.siteVisitors) ? parsed.siteVisitors : [],
+            livePositions: parsed.livePositions && typeof parsed.livePositions === "object" ? parsed.livePositions : {},
             driverAlerts: Array.isArray(parsed.driverAlerts) ? parsed.driverAlerts : [],
             trips: Array.isArray(parsed.trips) ? parsed.trips : [],
             lateArrivals: Array.isArray(parsed.lateArrivals) ? parsed.lateArrivals : [],
             evaluations: Array.isArray(parsed.evaluations) ? parsed.evaluations : [],
             homeLocations: Array.isArray(parsed.homeLocations) ? parsed.homeLocations : [],
             driverStatus: { ...base.driverStatus, ...(parsed.driverStatus || {}) },
+            driverRotationOrder: Array.isArray(parsed.driverRotationOrder) && parsed.driverRotationOrder.length
+              ? parsed.driverRotationOrder
+              : base.driverRotationOrder,
             afterHoursQueue: Array.isArray(parsed.afterHoursQueue) && parsed.afterHoursQueue.length
               ? parsed.afterHoursQueue
               : base.afterHoursQueue,
@@ -910,143 +986,251 @@
         }
       }
 
-      async function saveState() {
+      function persistLocalOnly() {
         try {
-          const localOnly = {
+          const toPersist = {
             ...state,
             unlocked: false,
             office: normalizeOfficePoint(state.office)
           };
-          localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(localOnly));
+          localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(toPersist));
+        } catch (err) {
+          console.error("Error saving local state:", err);
+        }
+      }
 
-          if (db && sharedDocRef && isCloudReady) {
-            const sharedPayload = {
+      async function saveState() {
+        persistLocalOnly();
+        if (isCloudReady && sharedDocRef) {
+          try {
+            await setDoc(sharedDocRef, {
               registrations: state.registrations,
-              savedDestinations: state.savedDestinations,
               siteVisitors: state.siteVisitors,
+              livePositions: state.livePositions,
               driverStatus: state.driverStatus,
+              driverRotationOrder: state.driverRotationOrder,
               afterHoursQueue: state.afterHoursQueue,
-              afterHoursTempSkip: state.afterHoursTempSkip,
               driverAlerts: state.driverAlerts,
               trips: state.trips,
               lateArrivals: state.lateArrivals,
               evaluations: state.evaluations,
               homeLocations: state.homeLocations,
-              office: normalizeOfficePoint(state.office)
-            };
-            await setDoc(sharedDocRef, sharedPayload, { merge: true });
+              savedDestinations: state.savedDestinations,
+              office: normalizeOfficePoint(state.office),
+              updatedAt: Date.now()
+            }, { merge: true });
+          } catch (err) {
+            console.error("Cloud sync write error:", err);
           }
-        } catch (err) {
-          console.error("Error saving state:", err);
         }
       }
 
-      function rememberDestination(dest) {
-        const clean = String(dest || "").trim();
-        if (!clean || clean === "دەرەوەی بازنەی ٢٠٠ مەتری (خۆکار)") return;
-        const filtered = (state.savedDestinations || []).filter(
-          (d) => d.trim().toLowerCase() !== clean.toLowerCase()
+      function updateCurrentUserLivePosition(coords) {
+        if (!coords || typeof coords.lat !== "number" || typeof coords.lng !== "number") return;
+        state.userCoords = { lat: coords.lat, lng: coords.lng };
+        if (!state.profile || !state.profile.name) return;
+
+        const clk = getDeviceClock();
+        const key = normalizePhone(state.profile.phone) || state.profile.name.trim();
+        const activeTrip = state.trips.find(
+          (t) =>
+            t.status === "out" &&
+            (t.person === state.profile.name.trim() || t.driverName === state.profile.name.trim())
         );
-        state.savedDestinations = [clean, ...filtered].slice(0, 25);
+
+        state.livePositions[key] = {
+          name: state.profile.name.trim(),
+          phone: normalizePhone(state.profile.phone),
+          dept: state.profile.dept,
+          lat: coords.lat,
+          lng: coords.lng,
+          dest: activeTrip ? activeTrip.dest : "",
+          isOut: Boolean(activeTrip),
+          time: clk.hmsStr,
+          ts: clk.ts
+        };
+
+        if (clk.ts - lastLiveSyncTs > 4500) {
+          lastLiveSyncTs = clk.ts;
+          saveState();
+        }
       }
 
-      function rememberSavedProfile(name, phone, dept) {
-        const cleanName = String(name || "").trim();
-        const cleanPhone = normalizePhone(phone);
-        if (!cleanName || !cleanPhone) return;
-        const filtered = (state.savedProfiles || []).filter(
-          (p) => !(p.name.trim() === cleanName && normalizePhone(p.phone) === cleanPhone)
+      function startContinuousGeoWatch() {
+        if (!navigator.geolocation || geoWatchId !== null) return;
+        geoWatchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            if (!pos || !pos.coords) return;
+            state.locationGranted = true;
+            updateCurrentUserLivePosition({
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude
+            });
+            checkBoundaryAutoEvents();
+            if (state.unlocked) {
+              renderHomesMapAndProximity();
+            }
+          },
+          () => {},
+          { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 }
         );
-        state.savedProfiles = [{ name: cleanName, phone: cleanPhone, dept: dept || "کارگێڕی" }, ...filtered].slice(0, 15);
       }
 
-      function playAlertSoundAndNotify(title, body) {
+      async function initFirebaseRealtime() {
+        try {
+          if (typeof __firebase_config === "undefined" || !__firebase_config) return;
+          const firebaseConfig = typeof __firebase_config === "string"
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+          const appId = typeof __app_id !== "undefined" ? __app_id : "jcc-attendance-default";
+          const fbApp = initializeApp(firebaseConfig);
+          const auth = getAuth(fbApp);
+          db = getFirestore(fbApp);
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          sharedDocRef = doc(db, "artifacts", appId, "public", "data", "jcc_system", "shared_state");
+          isCloudReady = true;
+
+          onSnapshot(sharedDocRef, (snap) => {
+            if (!snap.exists()) {
+              saveState();
+              return;
+            }
+            const remote = snap.data() || {};
+            if (Array.isArray(remote.registrations)) state.registrations = remote.registrations;
+            if (Array.isArray(remote.siteVisitors)) state.siteVisitors = remote.siteVisitors;
+            if (remote.livePositions && typeof remote.livePositions === "object") {
+              state.livePositions = remote.livePositions;
+            }
+            if (remote.driverStatus) state.driverStatus = { ...state.driverStatus, ...remote.driverStatus };
+            if (Array.isArray(remote.driverRotationOrder) && remote.driverRotationOrder.length) {
+              state.driverRotationOrder = remote.driverRotationOrder;
+            }
+            if (Array.isArray(remote.afterHoursQueue) && remote.afterHoursQueue.length) {
+              state.afterHoursQueue = remote.afterHoursQueue;
+            }
+            if (Array.isArray(remote.driverAlerts)) state.driverAlerts = remote.driverAlerts;
+            if (Array.isArray(remote.trips)) state.trips = remote.trips;
+            if (Array.isArray(remote.lateArrivals)) state.lateArrivals = remote.lateArrivals;
+            if (Array.isArray(remote.evaluations)) state.evaluations = remote.evaluations;
+            if (Array.isArray(remote.homeLocations)) state.homeLocations = remote.homeLocations;
+            if (Array.isArray(remote.savedDestinations)) {
+              state.savedDestinations = Array.from(new Set([...state.savedDestinations, ...remote.savedDestinations]));
+            }
+            if (remote.office) state.office = normalizeOfficePoint(remote.office);
+
+            ensureSuperAdminInRegistrations();
+            persistLocalOnly();
+            checkIncomingDriverNotification();
+            renderAll();
+          });
+        } catch (err) {
+          console.error("Firebase init fallback to local mode:", err);
+        }
+      }
+
+      function playAlertTone() {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            const ctx = new AudioCtx();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(880, ctx.currentTime);
-            osc.frequency.setValueAtTime(1120, ctx.currentTime + 0.16);
-            gain.gain.setValueAtTime(0.25, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.45);
-          }
-        } catch (e) {
-          console.warn(e);
-        }
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.55);
+        } catch (_) {}
+      }
 
-        if ("vibrate" in navigator) {
+      function sendDeviceNotification(title, body) {
+        playAlertTone();
+        if (navigator.vibrate) {
           navigator.vibrate([250, 120, 250]);
         }
-
         if ("Notification" in window) {
           if (Notification.permission === "granted") {
             try {
               new Notification(title, { body });
-            } catch (e) {
-              console.warn(e);
-            }
-          } else if (Notification.permission === "default") {
+            } catch (_) {}
+          } else if (Notification.permission !== "denied") {
             Notification.requestPermission().then((perm) => {
               if (perm === "granted") {
                 try {
                   new Notification(title, { body });
-                } catch (e) {
-                  console.warn(e);
-                }
+                } catch (_) {}
               }
             });
           }
         }
       }
 
-      function queueDriverTaskAlert(driverObj, personName, dest, returnTime) {
+      function queueDriverTaskAlert(driverObj, employeeName, dest, etaTime) {
         if (!driverObj) return;
-        const msg = `بەڕێز ${driverObj.name}، ئەرکی دەرچوونت هەیە لەگەڵ ${personName} بۆ (${dest}) • گەڕانەوە: ${returnTime}`;
-        state.driverAlerts.unshift({
-          id: "alert_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        const clk = getDeviceClock();
+        const alertObj = {
+          id: "alert_" + clk.ts,
           driverId: driverObj.id,
           driverName: driverObj.name,
           driverPhone: driverObj.phone || "",
-          message: msg,
-          ts: Date.now()
-        });
-        if (state.driverAlerts.length > 40) {
-          state.driverAlerts = state.driverAlerts.slice(0, 40);
+          employeeName,
+          dest,
+          etaTime,
+          time: clk.hmStr,
+          date: clk.dateStr,
+          ts: clk.ts
+        };
+        state.driverAlerts.push(alertObj);
+        if (state.driverAlerts.length > 30) {
+          state.driverAlerts = state.driverAlerts.slice(-30);
         }
       }
 
-      function checkIncomingDriverTaskAlert() {
+      function checkIncomingDriverNotification() {
         const banner = document.getElementById("driver-live-task-banner");
-        const textEl = document.getElementById("driver-live-task-text");
-        if (!banner || !textEl || !state.profile || state.profile.dept !== "شوفێر") {
-          if (banner) banner.classList.add("hidden");
-          return;
-        }
-        const myName = state.profile.name.trim();
-        const myPhone = normalizePhone(state.profile.phone);
-        const latest = (state.driverAlerts || []).find(
-          (a) =>
-            !state.dismissedDriverAlertIds.includes(a.id) &&
-            (a.driverName === myName || (a.driverPhone && normalizePhone(a.driverPhone) === myPhone))
-        );
-        if (!latest) {
+        const bannerText = document.getElementById("driver-live-task-text");
+        if (!banner || !bannerText) return;
+
+        if (!state.profile || state.profile.dept !== "شوفێر") {
           banner.classList.add("hidden");
           return;
         }
-        banner.dataset.alertId = latest.id;
-        textEl.textContent = latest.message;
+
+        const myName = state.profile.name.trim();
+        const myPhone = normalizePhone(state.profile.phone);
+        const dismissed = new Set(state.dismissedDriverAlertIds || []);
+
+        const myAlert = state.driverAlerts
+          .slice()
+          .reverse()
+          .find(
+            (a) =>
+              !dismissed.has(a.id) &&
+              (a.driverName === myName || (myPhone && a.driverPhone && a.driverPhone === myPhone))
+          );
+
+        if (!myAlert) {
+          banner.classList.add("hidden");
+          return;
+        }
+
+        const msg = `فەرمانبەر (${myAlert.employeeName}) ئێوەی هەڵبژارد بۆ دەرچوون بەرەو (${myAlert.dest}) — کاتژمێر ${myAlert.time}`;
+        bannerText.textContent = msg;
         banner.classList.remove("hidden");
 
-        if (lastAlertedTaskId !== latest.id) {
-          lastAlertedTaskId = latest.id;
-          playAlertSoundAndNotify("ئەرکی دەرچوون", latest.message);
+        if (lastAlertedTaskId !== myAlert.id) {
+          lastAlertedTaskId = myAlert.id;
+          sendDeviceNotification("ئەرکی دەرچوونی نوێ - JCC", msg);
+          toast(msg, "ok");
         }
       }
 
@@ -1059,7 +1243,7 @@
         const entry = {
           name: name.trim(),
           dept: dept || "",
-          phone: phone || "",
+          phone: normalizePhone(phone),
           time: clk.hmStr,
           date: clk.dateStr,
           ts: clk.ts
@@ -1069,6 +1253,27 @@
         } else {
           state.siteVisitors.push(entry);
         }
+      }
+
+      function rememberProfileLocally(name, phone, dept) {
+        const cleanName = String(name || "").trim();
+        const cleanPhone = normalizePhone(phone);
+        if (!cleanName) return;
+        const filtered = (state.savedProfiles || []).filter(
+          (p) => !(p.name === cleanName && normalizePhone(p.phone) === cleanPhone)
+        );
+        filtered.unshift({ name: cleanName, phone: cleanPhone, dept: dept || "فەرمانبەر" });
+        state.savedProfiles = filtered.slice(0, 20);
+      }
+
+      function rememberDestinationPlace(destText) {
+        const clean = String(destText || "").trim();
+        if (!clean) return;
+        const filtered = (state.savedDestinations || []).filter(
+          (d) => d.trim().toLowerCase() !== clean.toLowerCase()
+        );
+        filtered.unshift(clean);
+        state.savedDestinations = filtered.slice(0, 30);
       }
 
       function toast(msg, kind) {
@@ -1154,15 +1359,13 @@
 
       function isCurrentUserApproved() {
         if (!state.profile || !state.profile.name) return false;
-        if (isSuperAdminUser(state.profile.name, state.profile.phone)) {
-          return true;
-        }
+        if (isSuperAdminUser(state.profile.name, state.profile.phone)) return true;
+        const myPhone = normalizePhone(state.profile.phone);
         const found = state.registrations.find(
           (r) =>
+            r.approved &&
             r.name.trim() === state.profile.name.trim() &&
-            normalizePhone(r.phone) === normalizePhone(state.profile.phone) &&
-            r.dept === state.profile.dept &&
-            r.approved
+            (!myPhone || !r.phone || normalizePhone(r.phone) === myPhone)
         );
         return Boolean(found);
       }
@@ -1243,19 +1446,6 @@
         };
       }
 
-      function startContinuousLocationWatch() {
-        if (!navigator.geolocation || geoWatchId !== null) return;
-        geoWatchId = navigator.geolocation.watchPosition(
-          (pos) => {
-            state.locationGranted = true;
-            state.userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-            checkBoundaryAutoEvents();
-          },
-          () => {},
-          { enableHighAccuracy: true, maximumAge: 10000, timeout: 10000 }
-        );
-      }
-
       function checkFirstOpenAndLocationModals() {
         const firstModal = document.getElementById("first-open-modal");
         const locModal = document.getElementById("loc-modal");
@@ -1278,6 +1468,7 @@
         }
 
         firstModal.classList.add("hidden");
+
         if (!state.locationGranted) {
           locModal.classList.remove("hidden");
           pendingScreen.classList.add("hidden");
@@ -1286,29 +1477,31 @@
         }
 
         locModal.classList.add("hidden");
-        startContinuousLocationWatch();
 
         if (!isCurrentUserApproved()) {
-          approvedContainer.classList.add("hidden");
           pendingScreen.classList.remove("hidden");
+          approvedContainer.classList.add("hidden");
           if (pendingDetails) {
             pendingDetails.textContent = `${state.profile.name} (${state.profile.phone || ""}) — بەشی ${state.profile.dept}`;
           }
-        } else {
-          pendingScreen.classList.add("hidden");
-          approvedContainer.classList.remove("hidden");
+          return;
         }
+
+        pendingScreen.classList.add("hidden");
+        approvedContainer.classList.remove("hidden");
       }
 
       function requestLocation(showFeedback) {
+        const basePt = getActiveBasePoint();
+        const gateMsg = document.getElementById("service-gate-msg");
+
         if ("Notification" in window && Notification.permission === "default") {
           Notification.requestPermission().catch(() => {});
         }
-        const basePt = getActiveBasePoint();
-        const gateMsg = document.getElementById("service-gate-msg");
+
         if (!navigator.geolocation) {
           state.locationGranted = true;
-          state.userCoords = { lat: basePt.lat, lng: basePt.lng };
+          updateCurrentUserLivePosition({ lat: basePt.lat, lng: basePt.lng });
           saveState();
           checkFirstOpenAndLocationModals();
           if (showFeedback) {
@@ -1321,9 +1514,9 @@
         navigator.geolocation.getCurrentPosition(
           (pos) => {
             state.locationGranted = true;
-            state.userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            updateCurrentUserLivePosition({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+            startContinuousGeoWatch();
             if (gateMsg) gateMsg.textContent = "";
-            startContinuousLocationWatch();
             saveState();
             checkFirstOpenAndLocationModals();
             if (showFeedback) {
@@ -1334,11 +1527,11 @@
           },
           () => {
             if (gateMsg) {
-              gateMsg.textContent = "تکایە خزمەتگوزاری هاتوچۆ چالاک بکە بۆ بەکارهێنانی بەرنامەکە.";
+              gateMsg.textContent = "تکایە ڕێگە بدە بۆ چالاککردنی خزمەتگوزاری هاتوچۆ.";
             }
             checkFirstOpenAndLocationModals();
             if (showFeedback) {
-              toast("تکایە خزمەتگوزاری هاتوچۆ چالاک بکە.", "err");
+              toast("تکایە ڕێگە بدە بۆ چالاککردنی خزمەتگوزاری هاتوچۆ.", "err");
             }
           },
           { enableHighAccuracy: true, timeout: 8000 }
@@ -1348,6 +1541,8 @@
       function checkBoundaryAutoEvents() {
         syncNewDayAt9AM();
         const clk = getDeviceClock();
+        if (clk.ts < manualReturnCooldownUntil) return;
+        if (!clk.withinDepartWindow) return;
         if (!state.locationGranted || !state.userCoords) return;
 
         const basePt = getActiveBasePoint();
@@ -1361,23 +1556,18 @@
         const outTrip = getCurrentOutTrip();
 
         if (!isInside && !outTrip && state.profile && state.profile.name && isCurrentUserApproved()) {
-          const est = estimateDestination("دەرەوەی ٢٠٠ مەتری لۆکەیشنی جێگیر", state.userCoords);
+          const est = estimateDestination("دەرەوەی بازنەی ٢٠٠ مەتری (خۆکار)", state.userCoords);
           const afterHoursFlag = isAfterHoursTime(clk.hmsStr);
-          const allDrivers = syncDriverCollections();
-          const matchedDrv = state.profile.dept === "شوفێر"
-            ? allDrivers.find((d) => d.name === state.profile.name.trim())
-            : null;
-
           state.trips.push({
             id: "trip_auto_" + clk.ts,
             date: clk.dateStr,
             ts: clk.ts,
             person: state.profile.name.trim(),
             dept: state.profile.dept,
-            driverId: matchedDrv ? matchedDrv.id : SELF_DRIVE_ID,
-            driverName: matchedDrv ? matchedDrv.name : "بەخۆم دەردەچم",
-            isSelfDrive: !matchedDrv,
-            hasCompanionEmployee: false,
+            driverId: state.profile.dept === "شوفێر" ? "drv_1" : SELF_DRIVE_ID,
+            driverName: state.profile.dept === "شوفێر" ? state.profile.name.trim() : "بەخۆم دەردەچم",
+            isSelfDrive: state.profile.dept !== "شوفێر",
+            hasCompanionEmployee: state.profile.dept !== "شوفێر",
             isAfterHours: afterHoursFlag,
             isAutoBoundary: true,
             basePoint: basePt,
@@ -1391,8 +1581,7 @@
             currentCoords: { ...state.userCoords }
           });
           saveState();
-          toast("بە دەرچوون لە ٢٠٠ مەتری لۆکەیشنی جێگیر، بە دەرچوو پاشەکەوت کرا.", "ok");
-          renderAll();
+          toast("دەرچوونەکەت بە شێوەی خۆکار تۆمار کرا.", "ok");
         } else if (isInside && outTrip && outTrip.date === clk.dateStr) {
           outTrip.status = "returned";
           outTrip.returnTime = clk.hmsStr;
@@ -1409,8 +1598,7 @@
             }
           }
           saveState();
-          toast("هاتنەوەت بە شێوەی خۆکار تۆمار کرا.", "ok");
-          renderAll();
+          toast("گەڕانەوەت بە شێوەی خۆکار تۆمار کرا.", "ok");
         }
       }
 
@@ -1426,8 +1614,7 @@
       function renderAfterHoursBanner() {
         const allDrivers = syncDriverCollections();
         const banner = document.getElementById("after-hours-banner");
-        const effectiveQueue = getEffectiveAfterHoursQueue();
-        const firstId = effectiveQueue[0];
+        const firstId = state.afterHoursQueue[0];
         const drv = allDrivers.find((d) => d.id === firstId);
         banner.textContent = "نۆرەی پاش دەوام: " + (drv ? drv.name : "دیاری نەکراوە");
       }
@@ -1454,20 +1641,22 @@
         }
       }
 
-      function renderRegistrationSuggestions() {
+      function renderSavedAuthSuggestions() {
         const namesDl = document.getElementById("saved-names-datalist");
         const phonesDl = document.getElementById("saved-phones-datalist");
-        if (!namesDl || !phonesDl) return;
-
-        const combined = [
+        const allKnown = [
           ...(state.savedProfiles || []),
           ...(state.registrations || []).map((r) => ({ name: r.name, phone: r.phone, dept: r.dept }))
         ];
-        const uniqueNames = Array.from(new Set(combined.map((x) => (x.name || "").trim()).filter(Boolean)));
-        const uniquePhones = Array.from(new Set(combined.map((x) => normalizePhone(x.phone)).filter(Boolean)));
+        const uniqueNames = Array.from(new Set(allKnown.map((x) => (x.name || "").trim()).filter(Boolean)));
+        const uniquePhones = Array.from(new Set(allKnown.map((x) => normalizePhone(x.phone)).filter(Boolean)));
 
-        namesDl.innerHTML = uniqueNames.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
-        phonesDl.innerHTML = uniquePhones.map((p) => `<option value="${escapeHtml(p)}"></option>`).join("");
+        if (namesDl) {
+          namesDl.innerHTML = uniqueNames.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
+        }
+        if (phonesDl) {
+          phonesDl.innerHTML = uniquePhones.map((p) => `<option value="${escapeHtml(p)}"></option>`).join("");
+        }
       }
 
       function renderDriversGrid() {
@@ -1477,23 +1666,24 @@
 
         const options = [
           ...allDrivers.map((d) => {
-            const outTrip = state.trips.find(
-              (t) => t.status === "out" && !t.isSelfDrive && (t.driverId === d.id || t.driverName === d.name)
+            const activeTrip = state.trips.find(
+              (t) => t.status === "out" && (t.driverId === d.id || t.driverName === d.name)
             );
-            const isAvail = state.driverStatus[d.id] !== "unavailable" && !outTrip;
-            let unavailLabel = "بەردەست نییە";
-            if (outTrip) {
-              const est = estimateDestination(outTrip.dest, outTrip.currentCoords || outTrip.startCoords);
-              const retTime = outTrip.returnTime || est.etaTime;
-              const companionName = outTrip.person || "-";
-              unavailLabel = `بەردەست نییە • دەرچووە لەگەڵ: ${companionName} (بۆ: ${outTrip.dest} • گەڕانەوە: ${retTime})`;
+            const isManuallyUnavailable = state.driverStatus[d.id] === "unavailable";
+            const isAvail = !isManuallyUnavailable && !activeTrip;
+            let subText = d.isNamed ? "شوفێری تۆمارکراو" : "خانەی شوفێر";
+            if (activeTrip) {
+              subText = `بەردەست نییە • دەرچووە لەگەڵ: ${activeTrip.person} (بۆ: ${activeTrip.dest} • گەڕانەوە: ${activeTrip.returnTime || "--:--"})`;
+            } else if (isManuallyUnavailable) {
+              subText = "بەردەست نییە";
             }
+
             return {
               id: d.id,
               name: d.name,
-              subtitle: d.isNamed ? "شوفێر" : "خانەی شوفێر",
-              unavailLabel,
+              subtitle: subText,
               isAvail,
+              isOutTrip: Boolean(activeTrip),
               isSelf: false
             };
           }),
@@ -1501,8 +1691,8 @@
             id: SELF_DRIVE_ID,
             name: "بەخۆم دەردەچم",
             subtitle: "دەرچوونی فەرمانبەر بەبێ شوفێر",
-            unavailLabel: "",
             isAvail: true,
+            isOutTrip: false,
             isSelf: true
           }
         ];
@@ -1531,8 +1721,10 @@
           const subSpan = document.createElement("span");
           subSpan.className = opt.isAvail
             ? "text-[11px] text-slate-500 mt-0.5"
-            : "text-[11px] font-bold text-red-600 mt-0.5 leading-relaxed";
-          subSpan.textContent = opt.isAvail ? opt.subtitle : opt.unavailLabel;
+            : opt.isOutTrip
+              ? "text-[11px] font-bold text-amber-800 mt-0.5"
+              : "text-[11px] font-bold text-red-600 mt-0.5";
+          subSpan.textContent = opt.subtitle;
           left.appendChild(subSpan);
 
           label.appendChild(left);
@@ -1541,7 +1733,7 @@
             const chk = document.createElement("input");
             chk.type = "checkbox";
             chk.checked = isChecked;
-            chk.className = "w-4 h-4 accent-[#1d4ed8] rounded cursor-pointer shrink-0";
+            chk.className = "w-4 h-4 accent-[#1d4ed8] rounded cursor-pointer";
             chk.onchange = () => {
               state.selectedDriverId = chk.checked ? opt.id : "";
               saveState();
@@ -1556,33 +1748,24 @@
 
       function renderPlacesDatalist() {
         const dl = document.getElementById("places-datalist");
-        const chipsContainer = document.getElementById("recent-places-chips");
+        const chipsBox = document.getElementById("recent-places-chips");
         const fromTrips = state.trips
           .map((t) => (t.dest || "").trim())
-          .filter((d) => d && d !== "دەرەوەی بازنەی ٢٠٠ مەتری (خۆکار)");
+          .filter((p) => p && !p.includes("٢٠٠ مەتری"));
         const unique = Array.from(new Set([...(state.savedDestinations || []), ...fromTrips]));
         dl.innerHTML = unique.map((p) => `<option value="${escapeHtml(p)}"></option>`).join("");
 
-        if (chipsContainer) {
-          if (!unique.length) {
-            chipsContainer.innerHTML = "";
-          } else {
-            chipsContainer.innerHTML = "";
-            unique.slice(0, 6).forEach((place) => {
-              const btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-[#0f294a] border border-slate-200 text-[11px] font-semibold transition";
-              btn.textContent = place;
-              btn.onclick = () => {
-                const inp = document.getElementById("inp-dest");
-                if (inp) {
-                  inp.value = place;
-                  app.onDestInput();
-                }
-              };
-              chipsContainer.appendChild(btn);
-            });
-          }
+        if (chipsBox) {
+          const topPlaces = unique.slice(0, 6);
+          chipsBox.innerHTML = topPlaces
+            .map(
+              (place) => `
+                <button type="button" onclick="app.pickSavedPlace('${escapeHtml(place)}')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-[#0f294a] border border-slate-200 text-[11px] font-semibold transition">
+                  ${escapeHtml(place)}
+                </button>
+              `
+            )
+            .join("");
         }
       }
 
@@ -1635,20 +1818,59 @@
         }
       }
 
+      function getActiveLiveDriversList() {
+        const basePt = getActiveBasePoint();
+        const now = Date.now();
+        const maxAgeMs = 15 * 60 * 1000;
+        const rawMap = state.livePositions || {};
+        return Object.values(rawMap)
+          .filter((p) => p && typeof p.lat === "number" && typeof p.lng === "number" && (now - (p.ts || 0)) <= maxAgeMs)
+          .filter((p) => p.dept === "شوفێر" || p.isOut)
+          .map((p) => ({
+            ...p,
+            distFromOfficeKm: distanceKm(basePt.lat, basePt.lng, p.lat, p.lng)
+          }));
+      }
+
       function renderHomesMapAndProximity() {
         renderBasePointBadge();
         const mapEl = document.getElementById("homes-leaflet-map");
         const matchesEl = document.getElementById("nearest-driver-matches");
         const savedListEl = document.getElementById("homes-saved-list");
+        const liveDriversListEl = document.getElementById("live-drivers-on-map-list");
+        const liveDriversCountEl = document.getElementById("live-drivers-on-map-count");
         if (!mapEl || !matchesEl || !savedListEl) return;
 
         const basePt = getActiveBasePoint();
         const homes = state.homeLocations || [];
         const driverHomes = homes.filter((h) => h.role === "شوفێر");
         const employeeHomes = homes.filter((h) => h.role === "فەرمانبەر");
+        const liveDrivers = getActiveLiveDriversList();
+
+        if (liveDriversCountEl) {
+          liveDriversCountEl.textContent = `${liveDrivers.length} لەسەر هێڵ`;
+        }
+        if (liveDriversListEl) {
+          if (!liveDrivers.length) {
+            liveDriversListEl.innerHTML = `<span class="text-slate-500">هیچ شوفێرێک ئێستا لە دەرەوەی بازنە لەسەر هێڵ نییە.</span>`;
+          } else {
+            liveDriversListEl.innerHTML = liveDrivers
+              .map(
+                (ld) => `
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-emerald-300 text-emerald-950 font-bold shadow-2xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                    ${escapeHtml(ld.name)}
+                    <span class="text-[11px] font-semibold text-emerald-700">(${ld.distFromOfficeKm.toFixed(2)} کم لە فەرمانگە${ld.dest ? " • بۆ: " + escapeHtml(ld.dest) : ""})</span>
+                    <span class="text-[10px] text-slate-500" dir="ltr">${escapeHtml(ld.time || "")}</span>
+                  </span>
+                `
+              )
+              .join("");
+          }
+        }
 
         if (!employeeHomes.length || !driverHomes.length) {
-          matchesEl.innerHTML = `<p class="text-[11px] text-slate-500">بۆ بینینی نزیکترین شوفێر لە فەرمانبەران، لۆکەیشنی ماڵی لانیکەم شوفێرێک (سوور) و فەرمانبەرێک (شین) زیاد بکە.</p>`;
+          matchesEl.innerHTML = `<p class="text-[11px] text-slate-500">بۆ بینینی نزیکترین شوفێر (سوور) لە فەرمانبەران (شین)، لۆکەیشنی ماڵی لانیکەم شوفێرێک و فەرمانبەرێک زیاد بکە.</p>`;
         } else {
           matchesEl.innerHTML = employeeHomes
             .map((emp) => {
@@ -1664,13 +1886,13 @@
               return `
                 <div class="rounded-xl bg-white border border-slate-200 p-2.5 space-y-1">
                   <div class="flex items-center justify-between">
-                    <span class="font-bold text-blue-700">فەرمانبەر: ${escapeHtml(emp.name)}</span>
+                    <span class="font-bold text-blue-800">فەرمانبەر (شین): ${escapeHtml(emp.name)}</span>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                       ${minDist.toFixed(2)} کم
                     </span>
                   </div>
                   <p class="text-[11px] text-slate-600">
-                    نزیکترین شوفێر: <strong class="text-red-700">${escapeHtml(nearestDrv ? nearestDrv.name : "-")}</strong>
+                    نزیکترین شوفێر (سوور): <strong class="text-red-700">${escapeHtml(nearestDrv ? nearestDrv.name : "-")}</strong>
                   </p>
                 </div>
               `;
@@ -1683,13 +1905,13 @@
         } else {
           savedListEl.innerHTML = "";
           homes.forEach((h) => {
-            const isDrv = h.role === "شوفێر";
+            const isDriver = h.role === "شوفێر";
             const item = document.createElement("div");
             item.className = "flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5";
             item.innerHTML = `
               <div>
                 <span class="font-bold text-[#0f294a]">${escapeHtml(h.name)}</span>
-                <span class="text-[10px] px-1.5 py-0.2 rounded font-bold mr-1 ${isDrv ? "bg-red-50 text-red-700" : "bg-blue-50 text-blue-700"}">${escapeHtml(h.role)}</span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded font-bold mr-1 ${isDriver ? "bg-red-50 text-red-700" : "bg-blue-50 text-blue-700"}">${escapeHtml(h.role)}</span>
               </div>
               <button type="button" class="text-red-600 hover:underline font-bold">سڕینەوە</button>
             `;
@@ -1764,18 +1986,49 @@
 
         bounds.push([basePt.lat, basePt.lng]);
 
+        // شوێنی زیندووی شوفێران بە سەوز لەسەر نەخشە + هێڵی جووڵە لە فەرمانگەوە
+        liveDrivers.forEach((ld) => {
+          const liveIcon = L.divIcon({
+            className: "",
+            html: `
+              <div class="home-map-pin">
+                <div class="live-driver-dot"></div>
+                <div class="live-driver-badge">${escapeHtml(ld.name)} (زیندوو)<br/>${ld.distFromOfficeKm.toFixed(2)} کم${ld.dest ? " • " + escapeHtml(ld.dest) : ""}</div>
+              </div>
+            `,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0]
+          });
+
+          L.marker([ld.lat, ld.lng], { icon: liveIcon })
+            .bindPopup(
+              `<strong>جووڵەی زیندوو: ${escapeHtml(ld.name)}</strong><br/>دووری لە فەرمانگە: ${ld.distFromOfficeKm.toFixed(2)} کم<br/>کات: ${escapeHtml(ld.time || "")}`
+            )
+            .addTo(leafletLayerGroup);
+
+          if (ld.distFromOfficeKm > 0.05) {
+            L.polyline(
+              [
+                [basePt.lat, basePt.lng],
+                [ld.lat, ld.lng]
+              ],
+              { color: "#059669", weight: 3, opacity: 0.85 }
+            )
+              .bindTooltip(`${ld.name}: ${ld.distFromOfficeKm.toFixed(2)} کم لە فەرمانگە`)
+              .addTo(leafletLayerGroup);
+          }
+
+          bounds.push([ld.lat, ld.lng]);
+        });
+
         homes.forEach((h) => {
           const isDriver = h.role === "شوفێر";
-          const dotClass = isDriver ? "home-red-dot" : "home-blue-dot";
-          const badgeClass = isDriver ? "home-pin-badge-red" : "home-pin-badge-blue";
-          const roleColor = isDriver ? "#dc2626" : "#2563eb";
-
           const pinIcon = L.divIcon({
             className: "",
             html: `
               <div class="home-map-pin">
-                <div class="${dotClass}"></div>
-                <div class="${badgeClass}">${escapeHtml(h.name)}<br/><span style="color:${roleColor}">${escapeHtml(h.role)}</span></div>
+                <div class="${isDriver ? "home-red-dot" : "home-blue-dot"}"></div>
+                <div class="${isDriver ? "home-pin-badge-red" : "home-pin-badge-blue"}">${escapeHtml(h.name)}<br/><span style="color:${isDriver ? "#dc2626" : "#2563eb"}">${escapeHtml(h.role)}</span></div>
               </div>
             `,
             iconSize: [0, 0],
@@ -1805,7 +2058,7 @@
                 [emp.lat, emp.lng],
                 [nearestDrv.lat, nearestDrv.lng]
               ],
-              { color: "#0f294a", weight: 2, dashArray: "5, 6", opacity: 0.75 }
+              { color: "#dc2626", weight: 2, dashArray: "5, 6", opacity: 0.75 }
             )
               .bindTooltip(`نزیکترین: ${nearestDrv.name} ← ${emp.name} (${minDist.toFixed(2)} کم)`)
               .addTo(leafletLayerGroup);
@@ -1817,53 +2070,6 @@
         } else {
           leafletMap.setView([basePt.lat, basePt.lng], 15);
         }
-      }
-
-      function renderActiveOutEmployeesList() {
-        const container = document.getElementById("active-out-employees-list");
-        const countEl = document.getElementById("active-out-employees-count");
-        if (!container || !countEl) return;
-
-        const outTrips = state.trips.filter((t) => t.status === "out");
-        countEl.textContent = `${outTrips.length} لە دەرەوە`;
-
-        if (!outTrips.length) {
-          container.innerHTML = `<p class="text-emerald-900/75">لە ئێستادا هیچ فەرمانبەر یان شوفێرێک لە دەرەوە نییە.</p>`;
-          return;
-        }
-
-        container.innerHTML = "";
-        outTrips
-          .slice()
-          .reverse()
-          .forEach((t) => {
-            const row = document.createElement("div");
-            row.className = "flex flex-wrap items-center justify-between gap-2 bg-white border border-emerald-200 rounded-xl px-3 py-2";
-            const autoTag = t.isAutoBoundary
-              ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px] mr-1">خۆکار (٢٠٠ مەتر)</span>`
-              : "";
-            row.innerHTML = `
-              <div>
-                <strong class="text-[#0f294a]">${escapeHtml(t.person)}</strong>
-                <span class="text-slate-500">(${escapeHtml(t.dept || "")})</span>
-                ${autoTag}
-                <span class="text-slate-700 mr-1">• شوێن: <strong>${escapeHtml(t.dest)}</strong></span>
-                <span class="text-blue-700 mr-1" dir="ltr">(${escapeHtml(t.departTime)})</span>
-              </div>
-              <button type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">
-                گەڕایەوە
-              </button>
-            `;
-            row.querySelector("button").onclick = () => {
-              const clk = getDeviceClock();
-              t.status = "returned";
-              t.returnTime = clk.hmsStr;
-              saveState();
-              toast(`گەڕانەوە بۆ ${t.person} تۆمار کرا.`, "ok");
-              renderAll();
-            };
-            container.appendChild(row);
-          });
       }
 
       function renderActivitiesPanel() {
@@ -1900,9 +2106,10 @@
         document.getElementById("stat-pending-regs").textContent = String(pendingRegs);
         document.getElementById("pending-count-pill").textContent = `${pendingRegs} داواکاری چاوەڕوان`;
 
-        renderActiveOutEmployeesList();
+        renderActiveOutEmployeesBox();
         renderSiteVisitors();
         renderRegistrations();
+        renderEmployeesRegularRotationQueue();
         renderAdminDrivers(allDrivers);
         renderAfterHoursQueue(allDrivers);
         renderDriversPoints(allDrivers);
@@ -1910,6 +2117,43 @@
         renderEvaluations();
         renderHomesMapAndProximity();
         renderTripsTable(fTrips);
+      }
+
+      function renderActiveOutEmployeesBox() {
+        const listEl = document.getElementById("active-out-employees-list");
+        const countEl = document.getElementById("active-out-employees-count");
+        if (!listEl || !countEl) return;
+
+        const outTrips = state.trips.filter((t) => t.status === "out");
+        countEl.textContent = `${outTrips.length} لە دەرەوە`;
+
+        if (!outTrips.length) {
+          listEl.innerHTML = `<p class="text-slate-500">ئێستا هیچ فەرمانبەر یان شوفێرێک لە دەرەوەی بازنە نییە.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = "";
+        outTrips.forEach((t) => {
+          const row = document.createElement("div");
+          row.className = "flex flex-wrap items-center justify-between gap-2 bg-white border border-emerald-200 rounded-xl px-3 py-2";
+          row.innerHTML = `
+            <div class="flex flex-wrap items-center gap-1.5">
+              <strong class="text-[#0f294a]">${escapeHtml(t.person)}</strong>
+              <span class="text-[11px] px-2 py-0.2 rounded bg-slate-100 text-slate-700">${escapeHtml(t.dept || "")}</span>
+              <span class="text-slate-700">• بۆ: <strong>${escapeHtml(t.dest)}</strong></span>
+              <span class="text-[11px] text-blue-700 font-semibold">(${escapeHtml(t.driverName || "")})</span>
+              ${t.isAutoBoundary ? `<span class="text-[10px] px-2 py-0.2 rounded-full bg-amber-100 text-amber-900 font-bold">خۆکاری ٢٠٠م</span>` : ""}
+              <span class="text-[11px] text-slate-500" dir="ltr">${escapeHtml(t.departTime)}</span>
+            </div>
+            <button type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">
+              گەڕایەوە
+            </button>
+          `;
+          row.querySelector("button").onclick = () => {
+            window.app.adminMarkReturned(t.person);
+          };
+          listEl.appendChild(row);
+        });
       }
 
       function renderSiteVisitors() {
@@ -1947,10 +2191,7 @@
 
         container.innerHTML = "";
         sortedRegs.forEach((reg) => {
-          const activeTrip = state.trips.find(
-            (t) => t.status === "out" && t.person === reg.name.trim()
-          );
-
+          const activeOut = state.trips.find((t) => t.status === "out" && t.person === reg.name.trim());
           const row = document.createElement("div");
           row.className = "py-3 flex flex-wrap items-center justify-between gap-2";
 
@@ -1963,63 +2204,11 @@
             <span class="text-xs font-bold ${reg.approved ? "text-emerald-700" : "text-amber-600"}">
               ${reg.approved ? "قبووڵکراو" : "چاوەڕوانی قبووڵکردن"}
             </span>
+            ${activeOut ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">دەرچووە بۆ: ${escapeHtml(activeOut.dest)} (${escapeHtml(activeOut.departTime)})</span>` : ""}
           `;
 
           const actions = document.createElement("div");
-          actions.className = "flex flex-wrap items-center gap-1.5";
-
-          if (reg.approved && !activeTrip) {
-            const outBtn = document.createElement("button");
-            outBtn.type = "button";
-            outBtn.className = "px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold";
-            outBtn.textContent = "دەرچووە";
-            outBtn.onclick = () => {
-              const manualDest = (document.getElementById("admin-manual-dest-inp").value || "").trim() || "دەرچوونی فەرمی";
-              const clk = getDeviceClock();
-              const est = estimateDestination(manualDest, null);
-              rememberDestination(manualDest);
-              state.trips.push({
-                id: "trip_admin_" + clk.ts,
-                date: clk.dateStr,
-                ts: clk.ts,
-                person: reg.name.trim(),
-                dept: reg.dept,
-                driverId: reg.dept === "شوفێر" ? "drv_1" : SELF_DRIVE_ID,
-                driverName: reg.dept === "شوفێر" ? reg.name.trim() : "بەخۆم دەردەچم",
-                isSelfDrive: reg.dept !== "شوفێر",
-                hasCompanionEmployee: reg.dept !== "شوفێر",
-                isAfterHours: isAfterHoursTime(clk.hmsStr),
-                basePoint: getActiveBasePoint(),
-                dest: manualDest,
-                departTime: clk.hmsStr,
-                returnTime: est.etaTime,
-                etaMins: est.avgMins,
-                km: est.learnedKm,
-                status: "out"
-              });
-              document.getElementById("admin-manual-dest-inp").value = "";
-              saveState();
-              toast(`دەرچوون بۆ ${reg.name} تۆمار کرا.`, "ok");
-              renderAll();
-            };
-            actions.appendChild(outBtn);
-          }
-
-          if (activeTrip) {
-            const retBtn = document.createElement("button");
-            retBtn.type = "button";
-            retBtn.className = "px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold";
-            retBtn.textContent = `گەڕایەوە (${activeTrip.dest})`;
-            retBtn.onclick = () => {
-              const clk = getDeviceClock();
-              activeTrip.status = "returned";
-              activeTrip.returnTime = clk.hmsStr;
-              saveState();
-              toast(`گەڕانەوە بۆ ${reg.name} تۆمار کرا.`, "ok");
-              renderAll();
-            };
-            actions.appendChild(retBtn);
-          }
+          actions.className = "flex flex-wrap items-center gap-2";
 
           if (!reg.approved) {
             const approveBtn = document.createElement("button");
@@ -2039,9 +2228,29 @@
               renderAll();
             };
             actions.appendChild(approveBtn);
+          } else {
+            if (!activeOut) {
+              const outBtn = document.createElement("button");
+              outBtn.type = "button";
+              outBtn.className = "px-3 py-1.5 rounded-xl bg-[#0f294a] hover:bg-[#163a68] text-white text-xs font-bold";
+              outBtn.textContent = "دەرچووە";
+              outBtn.onclick = () => {
+                window.app.adminMarkDeparted(reg);
+              };
+              actions.appendChild(outBtn);
+            } else {
+              const retBtn = document.createElement("button");
+              retBtn.type = "button";
+              retBtn.className = "px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold";
+              retBtn.textContent = "گەڕایەوە";
+              retBtn.onclick = () => {
+                window.app.adminMarkReturned(reg.name.trim());
+              };
+              actions.appendChild(retBtn);
+            }
           }
 
-          if (!isSuperAdminUser(reg.name, reg.phone) && !reg.isSuperAdmin) {
+          if (!reg.isSuperAdmin && !isSuperAdminUser(reg.name, reg.phone)) {
             const delBtn = document.createElement("button");
             delBtn.type = "button";
             delBtn.className = "px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold";
@@ -2065,18 +2274,94 @@
         });
       }
 
+      function renderEmployeesRegularRotationQueue() {
+        const listEl = document.getElementById("employees-regular-queue-list");
+        const nextLabel = document.getElementById("employees-regular-next-label");
+        if (!listEl || !nextLabel) return;
+
+        const clk = getDeviceClock();
+        const approvedEmployees = state.registrations.filter(
+          (r) => r && r.approved && r.dept !== "شوفێر" && r.name && r.name.trim()
+        );
+
+        if (!approvedEmployees.length) {
+          nextLabel.textContent = "نۆرەی داهاتوو: دیاری نەکراوە";
+          listEl.innerHTML = `<p class="text-xs text-slate-500">هێشتا هیچ فەرمانبەرێک تۆمار نەکراوە.</p>`;
+          return;
+        }
+
+        const rankedEmployees = approvedEmployees.map((emp, baseIdx) => {
+          const cleanName = emp.name.trim();
+          const regularTrips = state.trips.filter(
+            (t) => t.person === cleanName && !t.isAfterHours && !isAfterHoursTime(t.departTime)
+          );
+          const todayTrips = regularTrips.filter((t) => t.date === clk.dateStr);
+          const lastRegularTrip = regularTrips.length ? regularTrips[regularTrips.length - 1] : null;
+          return {
+            emp,
+            baseIdx,
+            todayCount: todayTrips.length,
+            totalRegularCount: regularTrips.length,
+            lastTs: lastRegularTrip ? (lastRegularTrip.ts || 0) : 0,
+            lastDest: lastRegularTrip ? lastRegularTrip.dest : ""
+          };
+        });
+
+        rankedEmployees.sort((a, b) => {
+          if (a.todayCount !== b.todayCount) return a.todayCount - b.todayCount;
+          if (a.lastTs !== b.lastTs) return a.lastTs - b.lastTs;
+          return a.baseIdx - b.baseIdx;
+        });
+
+        nextLabel.textContent = `نۆرەی داهاتوو (بۆ ئەمڕۆ و سبەی): ${rankedEmployees[0].emp.name}`;
+        listEl.innerHTML = "";
+
+        rankedEmployees.forEach((item, idx) => {
+          const hasGoneToday = item.todayCount > 0;
+          const row = document.createElement("div");
+          row.className =
+            "flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 text-xs " +
+            (idx === 0
+              ? "border-blue-300 bg-blue-50/75"
+              : hasGoneToday
+                ? "border-slate-200 bg-slate-50/80"
+                : "border-slate-200 bg-white");
+
+          row.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-6 h-6 rounded-full ${idx === 0 ? "bg-blue-700" : "bg-[#0f294a]"} text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+              <span class="font-bold text-[#0f294a] text-sm">${escapeHtml(item.emp.name)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">${escapeHtml(item.emp.dept)}</span>
+              ${
+                hasGoneToday
+                  ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">ئەمڕۆ دەرچوونی ئاسایی هەبووە (${item.todayCount} جار${item.lastDest ? " • " + escapeHtml(item.lastDest) : ""})</span>`
+                  : `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">ئەمڕۆ دەرنەچووە — نۆرەی پێشەوەیە</span>`
+              }
+            </div>
+            <span class="text-slate-500 font-semibold">کۆی دەرچوونی ئاسایی: ${item.totalRegularCount}</span>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+
       function renderAdminDrivers(allDrivers) {
         const container = document.getElementById("admin-drivers-status");
         container.innerHTML = "";
 
         allDrivers.forEach((drv) => {
-          const isAvail = state.driverStatus[drv.id] !== "unavailable";
+          const activeTrip = state.trips.find(
+            (t) => t.status === "out" && (t.driverId === drv.id || t.driverName === drv.name)
+          );
+          const isAvail = state.driverStatus[drv.id] !== "unavailable" && !activeTrip;
           const card = document.createElement("div");
           card.className = "flex items-center justify-between gap-2 rounded-2xl border border-slate-200 px-4 py-3 bg-slate-50/70";
 
-          const nameEl = document.createElement("span");
-          nameEl.className = "text-sm font-bold text-[#0f294a]";
-          nameEl.textContent = drv.name;
+          const leftInfo = document.createElement("div");
+          leftInfo.className = "flex flex-col";
+          leftInfo.innerHTML = `
+            <span class="text-sm font-bold text-[#0f294a]">${escapeHtml(drv.name)}</span>
+            ${activeTrip ? `<span class="text-[11px] font-bold text-amber-800">دەرچووە لەگەڵ: ${escapeHtml(activeTrip.person)}</span>` : ""}
+          `;
 
           const btn = document.createElement("button");
           btn.type = "button";
@@ -2096,7 +2381,7 @@
             renderAll();
           };
 
-          card.appendChild(nameEl);
+          card.appendChild(leftInfo);
           card.appendChild(btn);
           container.appendChild(card);
         });
@@ -2108,8 +2393,7 @@
         const logContainer = document.getElementById("after-hours-trips-log");
         const byId = new Map(allDrivers.map((d) => [d.id, d]));
 
-        const effectiveIds = getEffectiveAfterHoursQueue();
-        const ordered = effectiveIds
+        const ordered = state.afterHoursQueue
           .map((id) => byId.get(id))
           .filter(Boolean);
 
@@ -2135,7 +2419,7 @@
             ${
               drvAhTrips.length > 0
                 ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-                    دەرچوونی پاش دەوام: ${drvAhTrips.length} جار
+                    دەرچوونی پاش دەوام: ${drvAhTrips.length} جار (دوایین: ${escapeHtml(drvAhTrips[drvAhTrips.length - 1].dest)} - ${escapeHtml(drvAhTrips[drvAhTrips.length - 1].date)})
                    </span>`
                 : `<span class="text-[11px] text-slate-400">بێ دەرچوونی پاش دەوام</span>`
             }
@@ -2146,38 +2430,66 @@
 
           const doneAhBtn = document.createElement("button");
           doneAhBtn.type = "button";
-          doneAhBtn.className = "px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold";
+          doneAhBtn.className = "px-3 py-1 rounded-xl bg-[#0f294a] hover:bg-[#163a68] text-white text-xs font-bold";
           doneAhBtn.textContent = "دەرچوونی پاش دەوام";
           doneAhBtn.onclick = () => {
-            state.afterHoursQueue = [
-              ...state.afterHoursQueue.filter((x) => x !== drv.id),
-              drv.id
-            ];
-            if (state.afterHoursTempSkip && state.afterHoursTempSkip.driverId === drv.id) {
-              state.afterHoursTempSkip = null;
-            }
+            const clk = getDeviceClock();
+            state.afterHoursQueue = [...state.afterHoursQueue.filter((x) => x !== drv.id), drv.id];
+            state.trips.push({
+              id: "trip_ah_" + clk.ts,
+              date: clk.dateStr,
+              ts: clk.ts,
+              person: "خەفەریاتی پاش دەوام",
+              dept: "شوفێر",
+              driverId: drv.id,
+              driverName: drv.name,
+              isSelfDrive: false,
+              hasCompanionEmployee: false,
+              isAfterHours: true,
+              dest: "دەرچوونی پاش دەوام",
+              departTime: clk.hmsStr,
+              returnTime: clk.hmsStr,
+              etaMins: 30,
+              km: 0,
+              status: "returned"
+            });
             saveState();
             toast(`دەرچوونی پاش دەوام بۆ ${drv.name} تۆمار کرا و نۆرەکەی چووە کۆتایی.`, "ok");
             renderAll();
           };
 
-          const tempSkipBtn = document.createElement("button");
-          tempSkipBtn.type = "button";
-          tempSkipBtn.disabled = idx === ordered.length - 1;
-          tempSkipBtn.className = "px-3 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 disabled:opacity-40 text-xs font-bold";
-          tempSkipBtn.textContent = "بەردەست نییە (کاتی)";
-          tempSkipBtn.onclick = () => {
-            state.afterHoursTempSkip = {
-              driverId: drv.id,
-              date: getDeviceClock().dateStr
-            };
+          const skipTodayBtn = document.createElement("button");
+          skipTodayBtn.type = "button";
+          skipTodayBtn.disabled = idx === ordered.length - 1;
+          skipTodayBtn.className = "px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 disabled:opacity-40 text-xs font-bold";
+          skipTodayBtn.textContent = "نەبوو (بخرێتە دوای خۆی)";
+          skipTodayBtn.onclick = () => {
+            const arr = state.afterHoursQueue;
+            const tmp = arr[idx + 1];
+            arr[idx + 1] = arr[idx];
+            arr[idx] = tmp;
             saveState();
-            toast(`${drv.name} تەنها بۆ ئەمڕۆ خرایە دوای شوفێری دواتر.`, "ok");
+            toast(`${drv.name} بە کاتی خرایە دوای شوفێری دواتر.`, "ok");
+            renderAll();
+          };
+
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.disabled = idx === 0;
+          upBtn.className = "px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-xs font-bold";
+          upBtn.textContent = "سەرەوە";
+          upBtn.onclick = () => {
+            const arr = state.afterHoursQueue;
+            const tmp = arr[idx - 1];
+            arr[idx - 1] = arr[idx];
+            arr[idx] = tmp;
+            saveState();
             renderAll();
           };
 
           controls.appendChild(doneAhBtn);
-          controls.appendChild(tempSkipBtn);
+          controls.appendChild(skipTodayBtn);
+          controls.appendChild(upBtn);
           item.appendChild(left);
           item.appendChild(controls);
           list.appendChild(item);
@@ -2334,8 +2646,8 @@
       function renderAll() {
         updateLiveClockUI();
         checkFirstOpenAndLocationModals();
-        checkIncomingDriverTaskAlert();
-        renderRegistrationSuggestions();
+        checkIncomingDriverNotification();
+        renderSavedAuthSuggestions();
         renderAfterHoursBanner();
         renderUserWelcomeBar();
         renderDriversGrid();
@@ -2344,87 +2656,11 @@
         renderActivitiesPanel();
       }
 
-      async function initFirebaseSync() {
-        try {
-          if (typeof __firebase_config === "undefined") return;
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const appId = typeof __app_id !== "undefined" ? __app_id : "jcc-trips-app";
-          const fbApp = initializeApp(firebaseConfig);
-          const auth = getAuth(fbApp);
-          db = getFirestore(fbApp);
-
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-          if (!auth.currentUser) return;
-          isCloudReady = true;
-
-          sharedDocRef = doc(db, "artifacts", appId, "public", "data", "jcc_system", "live_state");
-          onSnapshot(sharedDocRef, (snap) => {
-            if (!snap.exists()) {
-              saveState();
-              return;
-            }
-            const remote = snap.data();
-            if (Array.isArray(remote.registrations)) {
-              state.registrations = remote.registrations;
-              if (!state.registrations.some((r) => isSuperAdminUser(r.name, r.phone))) {
-                state.registrations.unshift({
-                  id: "reg_super_admin",
-                  name: SUPER_ADMIN_NAME,
-                  phone: SUPER_ADMIN_PHONE,
-                  dept: "کارگێڕی",
-                  approved: true,
-                  isSuperAdmin: true,
-                  date: getDeviceClock().dateStr
-                });
-              }
-            }
-            if (Array.isArray(remote.savedDestinations)) state.savedDestinations = remote.savedDestinations;
-            if (Array.isArray(remote.siteVisitors)) state.siteVisitors = remote.siteVisitors;
-            if (remote.driverStatus) state.driverStatus = { ...state.driverStatus, ...remote.driverStatus };
-            if (Array.isArray(remote.afterHoursQueue) && remote.afterHoursQueue.length) {
-              state.afterHoursQueue = remote.afterHoursQueue;
-            }
-            if ("afterHoursTempSkip" in remote) state.afterHoursTempSkip = remote.afterHoursTempSkip;
-            if (Array.isArray(remote.driverAlerts)) state.driverAlerts = remote.driverAlerts;
-            if (Array.isArray(remote.trips)) state.trips = remote.trips;
-            if (Array.isArray(remote.lateArrivals)) state.lateArrivals = remote.lateArrivals;
-            if (Array.isArray(remote.evaluations)) state.evaluations = remote.evaluations;
-            if (Array.isArray(remote.homeLocations)) state.homeLocations = remote.homeLocations;
-            if (remote.office) state.office = normalizeOfficePoint(remote.office);
-
-            localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify({ ...state, unlocked: false }));
-            renderAll();
-          });
-        } catch (err) {
-          console.error("Firebase sync init failed:", err);
-        }
-      }
-
       window.app = {
-        onLogoError(imgEl) {
-          if (imgEl) imgEl.classList.add("hidden");
-          const fb = document.getElementById("krg-emblem-fallback");
-          if (fb) fb.classList.remove("hidden");
-        },
-
-        dismissDriverTaskBanner() {
-          const banner = document.getElementById("driver-live-task-banner");
-          const id = banner ? banner.dataset.alertId : "";
-          if (id && !state.dismissedDriverAlertIds.includes(id)) {
-            state.dismissedDriverAlertIds.push(id);
-            saveState();
-          }
-          if (banner) banner.classList.add("hidden");
-        },
-
         switchTab(tab) {
           if (!state.profile || !state.profile.name || !state.locationGranted || !isCurrentUserApproved()) {
             checkFirstOpenAndLocationModals();
-            toast("سەرەتا خۆتۆمارکردن و قبووڵکردن تەواو بکە.", "err");
+            toast("سەرەتا خۆتۆمارکردن و چالاککردنی خزمەتگوزاری هاتوچۆ و قبووڵکردن تەواو بکە.", "err");
             return;
           }
           const isAct = tab === "activities";
@@ -2436,25 +2672,35 @@
         },
 
         onRegNameInput() {
-          const typedName = (document.getElementById("modal-inp-fullname").value || "").trim();
-          if (!typedName) return;
-          const allKnown = [
-            ...(state.savedProfiles || []),
-            ...(state.registrations || [])
-          ];
-          const match = allKnown.find((x) => x && x.name && x.name.trim() === typedName);
-          if (match) {
-            if (match.phone) document.getElementById("modal-inp-phone").value = match.phone;
-            if (match.dept) document.getElementById("modal-sel-dept").value = match.dept;
+          const nameVal = document.getElementById("modal-inp-fullname").value.trim();
+          if (!nameVal) return;
+          const matched =
+            (state.savedProfiles || []).find((p) => p.name === nameVal) ||
+            (state.registrations || []).find((r) => r.name.trim() === nameVal);
+          if (matched) {
+            if (matched.phone) {
+              document.getElementById("modal-inp-phone").value = matched.phone;
+            }
+            if (matched.dept) {
+              document.getElementById("modal-sel-dept").value = matched.dept;
+            }
+          }
+        },
+
+        pickSavedPlace(placeName) {
+          const inp = document.getElementById("inp-dest");
+          if (inp) {
+            inp.value = placeName;
+            this.onDestInput();
           }
         },
 
         openRegistrationModal(fromActivities) {
           regModalForAnotherPerson = Boolean(fromActivities);
-          const lastSaved = (state.savedProfiles || [])[0];
-          document.getElementById("modal-inp-fullname").value = !regModalForAnotherPerson && lastSaved ? lastSaved.name : "";
-          document.getElementById("modal-inp-phone").value = !regModalForAnotherPerson && lastSaved ? lastSaved.phone : "";
-          document.getElementById("modal-sel-dept").value = !regModalForAnotherPerson && lastSaved ? lastSaved.dept : "شوفێر";
+          renderSavedAuthSuggestions();
+          document.getElementById("modal-inp-fullname").value = "";
+          document.getElementById("modal-inp-phone").value = "";
+          document.getElementById("modal-sel-dept").value = "شوفێر";
           document.getElementById("modal-reg-error").textContent = "";
           document.getElementById("reg-modal-title").textContent = regModalForAnotherPerson
             ? "تۆمارکردنی کەسێکی تر"
@@ -2463,7 +2709,6 @@
             ? "زانیارییەکانی ئەندام یان شوفێری نوێ تۆمار بکە"
             : "بۆ چوونە ناو بەرنامەکە، زانیارییەکانت تۆمار بکە";
           document.getElementById("btn-close-reg-modal").classList.toggle("hidden", !regModalForAnotherPerson);
-          renderRegistrationSuggestions();
           document.getElementById("first-open-modal").classList.remove("hidden");
         },
 
@@ -2475,6 +2720,14 @@
 
         openInstallGuide() {
           document.getElementById("loc-modal").classList.remove("hidden");
+        },
+
+        dismissDriverTaskBanner() {
+          if (lastAlertedTaskId && !state.dismissedDriverAlertIds.includes(lastAlertedTaskId)) {
+            state.dismissedDriverAlertIds.push(lastAlertedTaskId);
+            persistLocalOnly();
+          }
+          document.getElementById("driver-live-task-banner").classList.add("hidden");
         },
 
         saveProfileFromModal() {
@@ -2493,41 +2746,43 @@
           }
 
           const clk = getDeviceClock();
-          const superAdminMatch = isSuperAdminUser(name, phone);
+          const isSuper = isSuperAdminUser(name, phone);
           const existing = state.registrations.find(
             (r) => r.name.trim() === name && normalizePhone(r.phone) === phone
           );
 
           if (!existing) {
             state.registrations.push({
-              id: "reg_" + clk.ts,
+              id: isSuper ? "reg_super_admin" : "reg_" + clk.ts,
               name,
               phone,
-              dept,
-              approved: superAdminMatch,
-              isSuperAdmin: superAdminMatch,
+              dept: isSuper ? "کارگێڕی" : dept,
+              approved: isSuper,
+              isSuperAdmin: isSuper,
               date: clk.dateStr
             });
           } else {
             existing.phone = phone;
-            existing.dept = dept;
-            if (superAdminMatch) existing.approved = true;
+            existing.dept = isSuper ? "کارگێڕی" : dept;
+            if (isSuper) {
+              existing.approved = true;
+              existing.isSuperAdmin = true;
+            }
           }
 
-          rememberSavedProfile(name, phone, dept);
-
           if (!regModalForAnotherPerson || !state.profile) {
-            state.profile = { name, phone, dept };
-            recordSiteVisitor(name, dept, phone);
+            state.profile = { name, phone, dept: isSuper ? "کارگێڕی" : dept };
+            rememberProfileLocally(name, phone, isSuper ? "کارگێڕی" : dept);
+            recordSiteVisitor(name, isSuper ? "کارگێڕی" : dept, phone);
           }
 
           regModalForAnotherPerson = false;
           errEl.textContent = "";
           saveState();
           toast(
-            superAdminMatch
-              ? "بەخێربێیت بەڕێز لقمان حسین."
-              : "داواکارییەکەت نێردرا و چاوەڕوانی قبووڵکردنی ئەدمینە.",
+            isSuper
+              ? "بەخێربێیت لقمان حسین — هەژمارەکەت وەک بەڕێوەبەر چالاکە."
+              : "تۆمارکردن ئەنجام درا؛ چاوەڕوانی قبووڵکردن بە.",
             "ok"
           );
           renderAll();
@@ -2535,6 +2790,29 @@
 
         requestLocation(showFeedback) {
           requestLocation(Boolean(showFeedback));
+        },
+
+        useMyLocationForHome() {
+          if (!navigator.geolocation) {
+            if (state.userCoords) {
+              document.getElementById("home-coords-inp").value = `${state.userCoords.lat.toFixed(6)}, ${state.userCoords.lng.toFixed(6)}`;
+            }
+            return;
+          }
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              const lat = pos.coords.latitude.toFixed(6);
+              const lng = pos.coords.longitude.toFixed(6);
+              document.getElementById("home-coords-inp").value = `${lat}, ${lng}`;
+              toast("لۆکەیشنی ئێستات خرایە ناو خانەکەوە.", "ok");
+            },
+            () => {
+              if (state.userCoords) {
+                document.getElementById("home-coords-inp").value = `${state.userCoords.lat.toFixed(6)}, ${state.userCoords.lng.toFixed(6)}`;
+              }
+            },
+            { enableHighAccuracy: true, timeout: 7000 }
+          );
         },
 
         resetToOfficialJCC() {
@@ -2554,13 +2832,17 @@
           }
 
           const est = estimateDestination(destVal, state.userCoords);
-          hint.textContent = `کاتژمێری گەڕانەوەی خەمڵێندراو: ${est.etaTime}`;
+          if (est.visitsCount > 0) {
+            hint.textContent = `بەپێی ${est.visitsCount} جار چوون بۆ ئەم شوێنە (~${est.learnedKm} کم)، کاتژمێری گەڕانەوە: ${est.etaTime}`;
+          } else {
+            hint.textContent = `کاتژمێری گەڕانەوەی خەمڵێندراو: ~${est.etaTime}`;
+          }
         },
 
         departNow() {
           const deviceClock = getDeviceClock();
           if (!deviceClock.withinDepartWindow) {
-            toast("دەرچوون تەنها لە کاتژمێر ٨:٣٠ بەیانی تا ٢:٠٠ پاش نیوەڕۆ کارایە.", "err");
+            toast("دوگمەی دەرچووم تەنها لە کاتژمێر ٨:٣٠ بەیانی تا ٢:٠٠ پاش نیوەڕۆ کارایە.", "err");
             return;
           }
           if (!state.profile || !state.profile.name) {
@@ -2574,7 +2856,7 @@
             return;
           }
           if (!isCurrentUserApproved()) {
-            toast("داواکاری تۆماربوونت هێشتا قبووڵ نەکراوە.", "err");
+            toast("هەژمارەکەت هێشتا قبووڵ نەکراوە.", "err");
             return;
           }
 
@@ -2595,8 +2877,10 @@
 
           if (!isSelfDrive) {
             chosenDriver = allDrivers.find((d) => d.id === state.selectedDriverId);
-            const drvBusy = chosenDriver && state.trips.some((t) => t.status === "out" && !t.isSelfDrive && t.driverId === chosenDriver.id);
-            if (!chosenDriver || state.driverStatus[chosenDriver.id] === "unavailable" || drvBusy) {
+            const alreadyOut = chosenDriver && state.trips.some(
+              (t) => t.status === "out" && (t.driverId === chosenDriver.id || t.driverName === chosenDriver.name)
+            );
+            if (!chosenDriver || state.driverStatus[chosenDriver.id] === "unavailable" || alreadyOut) {
               toast("تکایە شوفێرێکی بەردەست هەڵبژێرە.", "err");
               return;
             }
@@ -2607,7 +2891,7 @@
           const hasCompanionEmployee = !isSelfDrive && state.profile.dept !== "شوفێر";
           const afterHoursFlag = isAfterHoursTime(deviceClock.hmsStr);
 
-          rememberDestination(dest);
+          rememberDestinationPlace(dest);
 
           const trip = {
             id: "trip_" + deviceClock.ts,
@@ -2633,8 +2917,10 @@
 
           state.trips.push(trip);
           if (chosenDriver) {
+            moveDriverToEndOfRotation(chosenDriver.id);
             queueDriverTaskAlert(chosenDriver, state.profile.name.trim(), dest, est.etaTime);
           }
+
           state.selectedDriverId = "";
           document.getElementById("inp-dest").value = "";
           document.getElementById("eta-hint").textContent = "";
@@ -2642,7 +2928,7 @@
           saveState();
           toast(
             chosenDriver
-              ? `دەرچوونەکەت تۆمار کرا و نۆتیفیکەیشن بۆ ${chosenDriver.name} نێردرا.`
+              ? `دەرچوون لەگەڵ ${chosenDriver.name} تۆمار کرا و نۆتیفیکەیشنی بۆ نێردرا.`
               : `دەرچوونەکەت لە کاتژمێر ${deviceClock.hmsStr} تۆمار کرا.`,
             "ok"
           );
@@ -2682,8 +2968,64 @@
             }
           }
 
+          manualReturnCooldownUntil = deviceClock.ts + 15000;
           saveState();
           toast(`هاتنەوەت لە کاتژمێر ${deviceClock.hmsStr} تۆمار کرا.`, "ok");
+          renderAll();
+        },
+
+        adminMarkDeparted(reg) {
+          if (!reg) return;
+          const destInp = document.getElementById("admin-manual-dest-inp");
+          const dest = destInp && destInp.value.trim() ? destInp.value.trim() : "دەرچوونی تۆمارکراو";
+          const clk = getDeviceClock();
+          const basePt = getActiveBasePoint();
+          const est = estimateDestination(dest, basePt);
+          const allDrivers = syncDriverCollections();
+          const matchingDriver = reg.dept === "شوفێر"
+            ? allDrivers.find((d) => d.name === reg.name.trim())
+            : null;
+
+          rememberDestinationPlace(dest);
+
+          state.trips.push({
+            id: "trip_admin_" + clk.ts,
+            date: clk.dateStr,
+            ts: clk.ts,
+            person: reg.name.trim(),
+            dept: reg.dept,
+            driverId: matchingDriver ? matchingDriver.id : SELF_DRIVE_ID,
+            driverName: matchingDriver ? matchingDriver.name : "تۆمارکراو لە چالاکییەکان",
+            isSelfDrive: !matchingDriver,
+            hasCompanionEmployee: false,
+            isAfterHours: isAfterHoursTime(clk.hmsStr),
+            basePoint: basePt,
+            dest,
+            departTime: clk.hmsStr,
+            returnTime: est.etaTime,
+            etaMins: est.avgMins,
+            km: est.learnedKm,
+            status: "out"
+          });
+
+          if (matchingDriver) {
+            moveDriverToEndOfRotation(matchingDriver.id);
+          }
+
+          if (destInp) destInp.value = "";
+          saveState();
+          toast(`دەرچوون بۆ ${reg.name} (${dest}) تۆمار کرا.`, "ok");
+          renderAll();
+        },
+
+        adminMarkReturned(personName) {
+          const clk = getDeviceClock();
+          const outTrip = state.trips.find((t) => t.status === "out" && t.person === personName);
+          if (!outTrip) return;
+          outTrip.status = "returned";
+          outTrip.returnTime = clk.hmsStr;
+          saveState();
+          toast(`گەڕانەوە بۆ ${personName} لە کاتژمێر ${clk.hmsStr} تۆمار کرا.`, "ok");
           renderAll();
         },
 
@@ -2709,26 +3051,6 @@
           state.period = period;
           saveState();
           renderActivitiesPanel();
-        },
-
-        useMyLocationForHome() {
-          if (!navigator.geolocation) {
-            toast("مۆبایلەکەت پشتگیری وەرگرتنی لۆکەیشن ناکات.", "err");
-            return;
-          }
-          navigator.geolocation.getCurrentPosition(
-            (pos) => {
-              const lat = +pos.coords.latitude.toFixed(6);
-              const lng = +pos.coords.longitude.toFixed(6);
-              const inp = document.getElementById("home-coords-inp");
-              if (inp) inp.value = `${lat}, ${lng}`;
-              toast("لۆکەیشنی ئێستات وەرگیرا.", "ok");
-            },
-            () => {
-              toast("نەتوانرا لۆکەیشنی ئێستات وەربگیرێت.", "err");
-            },
-            { enableHighAccuracy: true, timeout: 8000 }
-          );
         },
 
         addHomeLocation() {
@@ -2832,8 +3154,14 @@
 
       if (state.profile && state.profile.name) {
         recordSiteVisitor(state.profile.name, state.profile.dept, state.profile.phone);
-        saveState();
+        persistLocalOnly();
       }
+
+      if (state.locationGranted) {
+        startContinuousGeoWatch();
+      }
+
+      initFirebaseRealtime();
 
       setInterval(() => {
         updateLiveClockUI();
@@ -2842,13 +3170,12 @@
         renderUserWelcomeBar();
       }, 1000);
 
-      initFirebaseSync();
       renderAll();
     })();
   </script>
   <script>
-    if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
     }
   </script>
 </body>
